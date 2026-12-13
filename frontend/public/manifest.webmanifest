@@ -1,0 +1,20 @@
+﻿{
+  "id": "/",
+  "name": "Fixora — Har Kaam, Ek App",
+  "short_name": "Fixora",
+  "description": "Book trusted services with Fixora.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#111213",
+  "theme_color": "#111213",
+  "icons": [
+    {
+      "src": "/fixora-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

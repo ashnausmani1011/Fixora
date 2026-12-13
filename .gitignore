@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Python tools
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+fixora-demo.sqlite3
+fixora-demo.sqlite3-shm
+fixora-demo.sqlite3-wal
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+
+#firebase
+firebase/fixora-service-account.json
+# Private provider identity documents
+var/private/
+
+# Local backup files
+*.backup-*
+*.bak
+
+# Local SQLite databases and backups
+*.sqlite
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.db
+
+# Local backup folders
+frontend-sos-backup-*/
+multiprovider-backup-*/
+fixora_task_provider_patch/
+
+# Local backup files
+*.bak
+*.backup
+*.backup-*
+
+# Exclude editor and development backup files
+*backup*
+*.before-*
+*.bak
+*.backup*
+
+# Exclude temporary frontend debugging scripts
+frontend/check_tags.py
+frontend/clean.mjs
+frontend/clean2.py
+frontend/fix*.mjs
+frontend/fix*.cjs
+frontend/fix*.py

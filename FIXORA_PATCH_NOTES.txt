@@ -1,0 +1,17 @@
+Fixora booking-flow patch
+
+Replace this file in your existing project:
+  frontend/src/App.tsx
+
+Fixes:
+1. Gift/parcel/document/medicine/essentials delivery forms now sync deliveryAddress to the shared drop-off field (legacy recipientArea remains supported).
+2. Car Service Drop, Car Pickup/Drop and Airport Pickup destinations are synced from their service-specific fields.
+3. A second drop-off address is required only for services that actually move something/person/vehicle. Courier Receive and print/Xerox-only jobs no longer get blocked by an irrelevant destination requirement.
+4. Fixed two remaining visible mojibake strings in App.tsx.
+
+No database, migrations, OTP, SOS, provider dashboard, or existing data files are changed.
+
+Validation:
+- Static regression assertions passed.
+- All 10 service-category group IDs in the catalog have a matching ServiceSpecificFlow branch.
+- Full frontend build could not be completed in this environment because npm dependencies were not installed; npm ci timed out and tsc reported missing vite/client and node type definitions.
