@@ -2630,7 +2630,7 @@ function App() {
                               <span className="provider-choice-service">{booking.category_name}</span>
                               <h4>{booking.provider_name}</h4>
                               <p className="provider-rating-line">
-                                <span aria-label="Rating">â˜…</span> {booking.provider_rating == null ? "New provider" : `${booking.provider_rating.toFixed(1)} rating`}
+                                <span aria-label="Rating">{String.fromCharCode(9733)}</span> {booking.provider_rating == null ? "New provider" : `${booking.provider_rating.toFixed(1)} rating`}
                                 {" · "}
                                 {booking.distance_km == null ? "Nearby" : `${booking.distance_km.toFixed(1)} km away`}
                               </p>
