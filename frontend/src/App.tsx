@@ -70,6 +70,9 @@ import {
 
 import "./App.css";
 import "./FixoraPremium.css";
+import BeforeAfterSlider from "./components/BeforeAfterSlider";
+import { FixoraShowcase } from "./components/FixoraShowcase";
+import { BookingCommandDock } from "./components/BookingCommandDock";
 
 const LiveTrackingCard = lazy(() => import("./LiveTrackingCard"));
 
@@ -1552,17 +1555,17 @@ function App() {
     }
   };
 
-  const loadSamplePhoto = async () => {
+  const loadSamplePhoto = async (serviceTitle = bookingServiceTitle) => {
     setAssistantError("");
     try {
       // Load a real JPG photograph from Vite's public folder.
-      const sample = getSamplePhotoForService(bookingServiceTitle);
+      const sample = getSamplePhotoForService(serviceTitle);
       if (!sample) {
         throw new Error("Sample photos are not available for this service. You can choose your own photo if needed.");
       }
       const response = await fetch(sample.url);
       if (!response.ok) {
-        throw new Error(`The ${bookingServiceTitle} sample photo could not be loaded.`);
+        throw new Error(`The ${serviceTitle} sample photo could not be loaded.`);
       }
       const sampleBlob = await response.blob();
       const file = new File([sampleBlob], sample.url.split("/").pop() || "service-fault.jpg", {
@@ -2303,7 +2306,8 @@ function App() {
                   </div>
                   )}
 
-                  {(bookingMethod === "photo" || bookingMethod === "both") && photoDiagnosis && (
+                  {(bookingMethod === "photo" || bookingMethod === "both") && photoDiagnosis && (<>
+
                     <div className="photo-diagnosis-result" style={{ background: "linear-gradient(135deg, #f4efff 0%, #eef8ff 100%)", border: "1px solid #c9b8f4", borderLeft: "5px solid #8064d8", borderRadius: 16, padding: 18, boxShadow: "0 8px 24px rgba(87, 62, 145, 0.10)" }}>
                       <span>AI photo check · {photoDiagnosis.confidence} confidence</span>
                       <label style={{ display: "grid", gap: 7, margin: "12px 0", color: "#43345f", fontWeight: 650 }}>
@@ -2349,6 +2353,14 @@ function App() {
                         </div>
                       )}
                     </div>
+                    {bookingPhotoUrl && (
+                      <BeforeAfterSlider
+                        beforeImage={bookingPhotoUrl}
+                        title={bookingServiceTitle}
+                        resolutionSummary="Illustrative preview only. Actual repair results depend on the service provider."
+                      />
+                    )}
+                    </>
                   )}
 
                       <div className="booking-location-section">
@@ -3550,6 +3562,42 @@ function App() {
                 </button>
               </section>
 
+              {user.role === "customer" && (
+                <FixoraShowcase
+                  services={[
+                    { id: "ac", name: "AC Service", image: "/images/faults/ac-fault.jpg", eta: "Typical arrival · 18 mins", price: "From ₹499" },
+                    { id: "plumbing", name: "Plumbing", serviceTitle: "Plumber", image: "/images/faults/plumbing-fault.jpg", eta: "Typical arrival · 18 mins", price: "From ₹299" },
+                    { id: "electrical", name: "Electrical", serviceTitle: "Electrician", image: "/images/faults/electrical-fault.jpg", eta: "Typical arrival · 22 mins", price: "From ₹299" },
+                    { id: "termite", name: "Termite Control", serviceTitle: "Pest Control", image: "/images/faults/termite-damage.jpg", eta: "Inspection · Today", price: "From ₹799" },
+                    { id: "cleaning", name: "Cleaning", serviceTitle: "Deep Cleaning", image: "/images/faults/cleaning-problem.jpg", eta: "Typical availability · Today", price: "From ₹799" },
+                    { id: "appliance", name: "Appliance Repair", image: "/images/faults/appliance-fault.jpg", eta: "Typical arrival · 25 mins", price: "From ₹399" },
+                  ]}
+                  onChoosePhoto={(file) => {
+                    if (bookingPhotoUrl) URL.revokeObjectURL(bookingPhotoUrl);
+                    setBookingPhotoFile(file);
+                    setBookingPhotoUrl(URL.createObjectURL(file));
+                    setBookingPhotoName(file.name);
+                    setPhotoDiagnosis(null);
+                    setPhotoDiagnosisConfirmed(false);
+                    setBookingMethod("photo");
+                  }}
+                  onAnalyzePhoto={() => { void diagnoseSelectedPhoto(); }}
+                  onUseSamplePhoto={(serviceName) => { setBookingServiceTitle(serviceName); }}
+                  onBookService={(serviceName) => {
+                    setBookingServiceTitle(serviceName);
+                    setSelectedServiceTitle(serviceName);
+                    setBookingMethod("photo");
+                    setPhotoDiagnosis(null);
+                    setPhotoDiagnosisConfirmed(false);
+                    setActiveNav("Book");
+                    setActiveMobileTab("book");
+                    setBookingStep(1);
+                    window.setTimeout(() => document.getElementById("booking-flow")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+                  }}
+                  onSelectService={(service) => { setBookingServiceTitle(service.name); setSelectedServiceTitle(service.name); }}
+                />
+              )}
+
               <section className="marketplace-hero">
                 <div className="marketplace-hero-main">
                   <div className="marketplace-kicker">
@@ -4597,11 +4645,18 @@ function App() {
                         )
                         .map((booking) => (
                           <div className="customer-live-booking-item" key={booking.booking_id}>
-                            <LiveTrackingCard booking={booking} />
-                            <AudioCall
-                              bookingId={booking.booking_id}
-                              remoteUserId={booking.provider_id}
-                              remoteName={booking.provider_name}
+                            <BookingCommandDock
+                              status={formatStatus(booking.status)}
+                              serviceName={booking.category_name}
+                              etaMinutes={Math.max(1, Math.round((new Date(booking.scheduled_start).getTime() - Date.now()) / 60000))}
+                              lockedPrice={`₹${booking.cost_tracking.estimated_min}–₹${booking.cost_tracking.estimated_max}`}
+                              technicianName={booking.provider_name}
+                              technicianId={`Provider ID · ${booking.provider_id.slice(0, 8).toUpperCase()}`}
+                              rating={booking.provider_rating ?? undefined}
+                              audioCall={<AudioCall bookingId={booking.booking_id} remoteUserId={booking.provider_id} remoteName={booking.provider_name} />}
+                              liveMap={<LiveTrackingCard booking={booking} />}
+                              priceLock={<BookingPriceLock taskId={booking.task_id} />}
+                              onSOS={() => { if (window.confirm("For immediate danger, call India's emergency number 112. Continue?")) window.location.href = "tel:112"; }}
                             />
                           </div>
                         ))}
