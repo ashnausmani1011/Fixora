@@ -4677,9 +4677,13 @@ function App() {
                 <p className="assistant-status">No completed bookings yet. Your receipts will appear here after a service is completed.</p>
               ) : (
                 <div className="settlement-grid">
-                  {customerBookings
-                    .filter((booking) => booking.status === "completed")
-                    .map((booking) => (
+                  {Array.from(
+                    new Map(
+                      customerBookings
+                        .filter((booking) => booking.status === "completed")
+                        .map((booking) => [booking.booking_id, booking] as const)
+                    ).values()
+                  ).map((booking) => (
                       <LocalBookingSettlement
                         key={booking.booking_id}
                         bookingId={booking.booking_id}
@@ -5195,6 +5199,7 @@ function App() {
 }
 
 export default App;
+
 
 
 
