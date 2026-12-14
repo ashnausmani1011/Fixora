@@ -3398,7 +3398,7 @@ function App() {
                       : new Date().getHours() < 17
                         ? "Good afternoon"
                         : "Good evening"}
-                    , {firstName} <span aria-hidden="true">âœ¦</span>
+                    , {firstName} <span aria-hidden="true">✦</span>
                   </h1>
 
                   <p>Home, errands and everyday work, all in one place.</p>
