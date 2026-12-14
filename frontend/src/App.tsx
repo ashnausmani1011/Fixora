@@ -3559,8 +3559,10 @@ function App() {
                   />
                   Book a service
                 </button>
-              </section>`r`n<section className="marketplace-hero">
-                <div className="marketplace-hero-main">`r`n<div className="marketplace-kicker">
+              </section>
+<section className="marketplace-hero">
+                <div className="marketplace-hero-main">
+<div className="marketplace-kicker">
                     FIXORA · HAR KAAM, EK APP
                   </div>
                   <h2>Anything, Done For You.</h2>
