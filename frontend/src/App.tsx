@@ -313,19 +313,19 @@ const serviceCategories = [
     services: [
       {
         title: "Emergency Electrician",
-        detail: "Urgent electrical help Â· 30-min target",
+        detail: "Urgent electrical help · 30-min target",
         prompt: "I need an emergency electrician within 30 minutes",
         urgent: true,
       },
       {
         title: "Emergency Plumber",
-        detail: "Urgent plumbing help Â· 30-min target",
+        detail: "Urgent plumbing help · 30-min target",
         prompt: "I need an emergency plumber within 30 minutes",
         urgent: true,
       },
       {
         title: "Emergency Locksmith",
-        detail: "Urgent lockout help Â· 30-min target",
+        detail: "Urgent lockout help · 30-min target",
         prompt: "I need an emergency locksmith within 30 minutes",
         urgent: true,
       },
@@ -448,15 +448,15 @@ const requiresDropoff = (categoryName?: string | null) => {
 
 // Each service preview must show the fault itself, never a technician/person.
 const SAMPLE_SERVICE_PHOTOS: Array<{ match: string[]; url: string; label: string }> = [
-  { match: ["electrician", "electrical", "wiring", "switchboard", "socket"], url: "/images/faults/electrical-fault.jpg", label: "Sample photo Â· damaged electrical switchboard" },
-  { match: ["ac repair", "ac service", "air conditioner", "air conditioning", "split ac"], url: "/images/faults/ac-fault.jpg", label: "Sample photo Â· leaking / dirty AC unit" },
-  { match: ["plumber", "plumbing", "tap", "pipe", "water leakage", "drain"], url: "/images/faults/plumbing-fault.jpg", label: "Sample photo Â· leaking tap / pipe" },
-  { match: ["washing machine", "refrigerator", "fridge", "microwave", "appliance"], url: "/images/faults/appliance-fault.jpg", label: "Sample photo Â· faulty appliance" },
-  { match: ["deep cleaning", "deep clean", "bathroom cleaning", "kitchen cleaning"], url: "/images/faults/cleaning-problem.jpg", label: "Sample photo Â· dirty area to be cleaned" },
-  { match: ["carpenter", "carpentry", "furniture", "woodwork", "door repair"], url: "/images/faults/furniture-damage.jpg", label: "Sample photo Â· damaged furniture" },
-  { match: ["painter", "painting", "wall repair", "damp wall"], url: "/images/faults/wall-paint-damage.jpg", label: "Sample photo Â· peeling wall paint" },
-  { match: ["pest", "termite"], url: "/images/faults/termite-damage.jpg", label: "Sample photo Â· termite-damaged wood" },
-  { match: ["tyre repair", "tire repair", "puncture repair", "flat tyre", "flat tire"], url: "/images/faults/vehicle-tire-damage.jpg", label: "Sample photo Â· damaged vehicle tyre" },
+  { match: ["electrician", "electrical", "wiring", "switchboard", "socket"], url: "/images/faults/electrical-fault.jpg", label: "Sample photo · damaged electrical switchboard" },
+  { match: ["ac repair", "ac service", "air conditioner", "air conditioning", "split ac"], url: "/images/faults/ac-fault.jpg", label: "Sample photo · leaking / dirty AC unit" },
+  { match: ["plumber", "plumbing", "tap", "pipe", "water leakage", "drain"], url: "/images/faults/plumbing-fault.jpg", label: "Sample photo · leaking tap / pipe" },
+  { match: ["washing machine", "refrigerator", "fridge", "microwave", "appliance"], url: "/images/faults/appliance-fault.jpg", label: "Sample photo · faulty appliance" },
+  { match: ["deep cleaning", "deep clean", "bathroom cleaning", "kitchen cleaning"], url: "/images/faults/cleaning-problem.jpg", label: "Sample photo · dirty area to be cleaned" },
+  { match: ["carpenter", "carpentry", "furniture", "woodwork", "door repair"], url: "/images/faults/furniture-damage.jpg", label: "Sample photo · damaged furniture" },
+  { match: ["painter", "painting", "wall repair", "damp wall"], url: "/images/faults/wall-paint-damage.jpg", label: "Sample photo · peeling wall paint" },
+  { match: ["pest", "termite"], url: "/images/faults/termite-damage.jpg", label: "Sample photo · termite-damaged wood" },
+  { match: ["tyre repair", "tire repair", "puncture repair", "flat tyre", "flat tire"], url: "/images/faults/vehicle-tire-damage.jpg", label: "Sample photo · damaged vehicle tyre" },
 ];
 function getSamplePhotoForService(serviceTitle: string): { url: string; label: string } | null {
   const normalized = serviceTitle.toLowerCase().replace(/[^a-z0-9 ]/g, " ");
@@ -1931,7 +1931,7 @@ function App() {
                 {cost.actual_total == null ? "Estimate" : "Final cost"}:
               </strong>{" "}
               {cost.actual_total == null
-                ? `${formatRupees(cost.estimated_min)}â€“${formatRupees(cost.estimated_max)}`
+                ? `${formatRupees(cost.estimated_min)}–${formatRupees(cost.estimated_max)}`
                 : formatRupees(cost.actual_total)}
             </span>
           );
@@ -2222,12 +2222,12 @@ function App() {
 
                   {photoDiagnosis && (
                     <div className="photo-diagnosis-result">
-                      <span>AI photo check Â· {photoDiagnosis.confidence} confidence</span>
+                      <span>AI photo check · {photoDiagnosis.confidence} confidence</span>
                       <p>{photoDiagnosis.diagnosis}</p>
                       <strong>
                         Estimated service price: {formatRupees(photoDiagnosis.cost_estimate.estimated_min)}
                         {photoDiagnosis.cost_estimate.estimated_min !== photoDiagnosis.cost_estimate.estimated_max
-                          ? `â€“${formatRupees(photoDiagnosis.cost_estimate.estimated_max)}`
+                          ? `–${formatRupees(photoDiagnosis.cost_estimate.estimated_max)}`
                           : ""}
                       </strong>
                       {photoDiagnosis.safety_note && <small>{photoDiagnosis.safety_note}</small>}
@@ -2316,7 +2316,7 @@ function App() {
                       <div>
                         <span>Typical estimate</span>
                         <strong>
-                          {formatRupees(bookingEstimate.estimated_min)}â€“
+                          {formatRupees(bookingEstimate.estimated_min)}–
                           {formatRupees(bookingEstimate.estimated_max)}
                         </strong>
                       </div>
@@ -2407,12 +2407,12 @@ function App() {
                             createdTask.costTracking?.estimated_min ??
                               bookingEstimate.estimated_min,
                           )}
-                          â€“
+                          –
                           {formatRupees(
                             createdTask.costTracking?.estimated_max ??
                               bookingEstimate.estimated_max,
                           )}{" "}
-                          Â· no payment collected
+                          · no payment collected
                         </p>
 
                         {/* â­ PRICE LOCK CARD â€” the standout moment */}
@@ -2446,7 +2446,7 @@ function App() {
                       <div className="booking-cost-estimate">
                         <span>Estimated cost range</span>
                         <strong>
-                          {formatRupees(bookingEstimate.estimated_min)}â€“
+                          {formatRupees(bookingEstimate.estimated_min)}–
                           {formatRupees(bookingEstimate.estimated_max)}
                         </strong>
                         <small>
@@ -2481,7 +2481,7 @@ function App() {
               {bookingStep === 4 && createdTask && (
                 <section className="fixora-booking-card provider-step-panel">
                   <div className="provider-step-heading">
-                    <span className="marketplace-eyebrow">STEP 4 Â· FIXORA MATCH</span>
+                    <span className="marketplace-eyebrow">STEP 4 · FIXORA MATCH</span>
                     <h2>Choose your provider</h2>
                     <p>Compare available verified professionals. Your selected provider gets the request and has 10 minutes to respond.</p>
                   </div>
@@ -2501,11 +2501,11 @@ function App() {
                               <h4>{booking.provider_name}</h4>
                               <p className="provider-rating-line">
                                 <span aria-label="Rating">â˜…</span> {booking.provider_rating == null ? "New provider" : `${booking.provider_rating.toFixed(1)} rating`}
-                                {" Â· "}
+                                {" · "}
                                 {booking.distance_km == null ? "Nearby" : `${booking.distance_km.toFixed(1)} km away`}
                               </p>
                               <p className="provider-choice-price">
-                                Estimated price Â· â‚¹{booking.cost_tracking.estimated_min}â€“â‚¹{booking.cost_tracking.estimated_max}
+                                Estimated price · â‚¹{booking.cost_tracking.estimated_min}–â‚¹{booking.cost_tracking.estimated_max}
                               </p>
                             </div>
                             <button
@@ -2541,7 +2541,7 @@ function App() {
                   {providerSelectionError && <p className="assistant-error" role="alert">{providerSelectionError}</p>}
 
                   <div className="provider-step-footer">
-                    <span>Request created Â· No payment collected</span>
+                    <span>Request created · No payment collected</span>
                     <button type="button" className="text-link" onClick={() => setActiveNav("My Tasks")}>
                       Track request
                     </button>
@@ -2585,7 +2585,7 @@ function App() {
                       <span>Total Users</span>
                       <h2>{adminDashboard.users.total}</h2>
                       <p>
-                        {adminDashboard.users.customers} customers Â·{" "}
+                        {adminDashboard.users.customers} customers ·{" "}
                         {adminDashboard.users.providers} providers
                       </p>
                     </div>
@@ -2724,7 +2724,7 @@ function App() {
                   <div className="admin-users-pagination">
                     <span>
                       Showing {adminUsersTotal === 0 ? 0 : adminUsersOffset + 1}
-                      {"â€“"}
+                      {"–"}
                       {Math.min(
                         adminUsersOffset + adminUsers.length,
                         adminUsersTotal,
@@ -3127,7 +3127,7 @@ function App() {
                     <span>
                       Showing{" "}
                       {adminProvidersTotal === 0 ? 0 : adminProvidersOffset + 1}
-                      {"â€“"}
+                      {"–"}
                       {Math.min(
                         adminProvidersOffset + adminProviders.length,
                         adminProvidersTotal,
@@ -3288,7 +3288,7 @@ function App() {
                                     {task.provider_assignments.map((assignment) => (
                                       <span key={assignment.booking_id}>
                                         <strong>{assignment.provider_name}</strong>
-                                        <small>{formatStatus(assignment.status)}{assignment.distance_km == null ? "" : ` Â· ${assignment.distance_km.toFixed(1)} km`}</small>
+                                        <small>{formatStatus(assignment.status)}{assignment.distance_km == null ? "" : ` · ${assignment.distance_km.toFixed(1)} km`}</small>
                                       </span>
                                     ))}
                                   </div>
@@ -3344,7 +3344,7 @@ function App() {
                   <div className="admin-tasks-pagination">
                     <span>
                       Showing {adminTasksTotal === 0 ? 0 : adminTasksOffset + 1}
-                      {"â€“"}
+                      {"–"}
                       {Math.min(
                         adminTasksOffset + adminTasks.length,
                         adminTasksTotal,
@@ -3423,7 +3423,7 @@ function App() {
               <section className="marketplace-hero">
                 <div className="marketplace-hero-main">
                   <div className="marketplace-kicker">
-                    FIXORA Â· HAR KAAM, EK APP
+                    FIXORA · HAR KAAM, EK APP
                   </div>
                   <h2>Anything, Done For You.</h2>
                   <p>
@@ -3511,7 +3511,7 @@ function App() {
                               <span>
                                 <strong>{service.title}</strong>
                                 <small>
-                                  {service.categoryTitle} Â· {service.detail}
+                                  {service.categoryTitle} · {service.detail}
                                 </small>
                               </span>
                               <ArrowUpRight size={15} />
@@ -3762,11 +3762,11 @@ function App() {
               <h5>{booking.provider_name}</h5>
               <p>
                 <span>â˜…</span> {booking.provider_rating?.toFixed(1) ?? "New"} rating
-                {" Â· "}
+                {" · "}
                 {booking.distance_km == null ? "Nearby" : `${booking.distance_km.toFixed(1)} km away`}
               </p>
               <strong>
-                â‚¹{booking.cost_tracking.estimated_min}â€“â‚¹{booking.cost_tracking.estimated_max}
+                â‚¹{booking.cost_tracking.estimated_min}–â‚¹{booking.cost_tracking.estimated_max}
               </strong>
             </div>
             <button
@@ -4334,11 +4334,11 @@ function App() {
               <h5>{booking.provider_name}</h5>
               <p>
                 <span>â˜…</span> {booking.provider_rating?.toFixed(1) ?? "New"} rating
-                {" Â· "}
+                {" · "}
                 {booking.distance_km == null ? "Nearby" : `${booking.distance_km.toFixed(1)} km away`}
               </p>
               <strong>
-                â‚¹{booking.cost_tracking.estimated_min}â€“â‚¹{booking.cost_tracking.estimated_max}
+                â‚¹{booking.cost_tracking.estimated_min}–â‚¹{booking.cost_tracking.estimated_max}
               </strong>
             </div>
             <button
@@ -4544,7 +4544,7 @@ function App() {
                       <header className="task-details-modal__header">
                         <div>
                           <span className="task-details-modal__eyebrow">
-                            FIXORA Â· REQUEST
+                            FIXORA · REQUEST
                           </span>
                           <h2 id="task-details-title">Task details</h2>
                           <p>
@@ -4724,7 +4724,7 @@ function App() {
                 <div>
                   <h3>Intelligent Matching & Scheduling</h3>
                   <p>
-                    F3 optimization engine Â· Live provider and task allocation
+                    F3 optimization engine · Live provider and task allocation
                   </p>
                 </div>
                 <GitBranch size={22} color="#557c68" />
@@ -4817,7 +4817,7 @@ function App() {
                   <div className="matching-run-meta">
                     <p>
                       Algorithm: <strong>{matchingRun.algorithm_name}</strong>
-                      {" Â· "}
+                      {" · "}
                       Bookings created:{" "}
                       <strong>{matchingRun.booking_count}</strong>
                     </p>
@@ -4868,7 +4868,7 @@ function App() {
                             </span>
                             <span>
                               Travel: {assignment.inbound_travel_minutes} min
-                              {" Â· "}
+                              {" · "}
                               Service: {assignment.service_minutes} min
                             </span>
                           </div>
@@ -4896,7 +4896,7 @@ function App() {
 
                       <p className="matching-data-source">
                         Data source: {matchingDetails.data_source}
-                        {" Â· "}
+                        {" · "}
                         Algorithm version: {matchingDetails.algorithm_version}
                       </p>
                     </div>
@@ -4995,7 +4995,7 @@ function App() {
                         {adminMatchingRunsTotal === 0
                           ? 0
                           : adminMatchingRunsOffset + 1}
-                        {"â€“"}
+                        {"–"}
                         {Math.min(
                           adminMatchingRunsOffset + adminMatchingRuns.length,
                           adminMatchingRunsTotal,
@@ -5128,7 +5128,7 @@ function App() {
               fontSize: 10,
             }}
           >
-            Fixora Â· Intelligent assistance, simplified living.
+            Fixora · Intelligent assistance, simplified living.
           </div>
         </div>
       </main>
@@ -5199,6 +5199,7 @@ function App() {
 }
 
 export default App;
+
 
 
 
