@@ -380,6 +380,9 @@ def create_customer_task_with_assistant(
                 )
             complete_conversation(db, conversation)
 
+        # Ensure the newly created task is visible to the dispatch query.
+        db.flush()
+
         # Create provider choices in the same transaction as the task so that
         # the customer dashboard and provider feed cannot get out of sync.
         dispatch_task_offers(db, task.id)
