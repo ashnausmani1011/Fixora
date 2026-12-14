@@ -1,4 +1,4 @@
-﻿import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   LayoutDashboard,
@@ -1342,7 +1342,9 @@ function App() {
 
       try {
         const response = await assistantApi.extract({
-          message,
+          message: pickupLocation
+            ? `${message}\nPickup location: ${pickupLocation.address}`
+            : message,
           language: profileLanguage,
           conversation_id: startNewConversation ? null : conversationId,
         });
