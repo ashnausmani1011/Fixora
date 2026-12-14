@@ -71,7 +71,6 @@ import {
 import "./App.css";
 import "./FixoraPremium.css";
 import BeforeAfterSlider from "./components/BeforeAfterSlider";
-import { FixoraShowcase } from "./components/FixoraShowcase";
 import { BookingCommandDock } from "./components/BookingCommandDock";
 
 const LiveTrackingCard = lazy(() => import("./LiveTrackingCard"));
@@ -3540,7 +3539,7 @@ function App() {
                       : new Date().getHours() < 17
                         ? "Good afternoon"
                         : "Good evening"}
-                    , {firstName} <span aria-hidden="true">âœ¦</span>
+                    , {firstName}!
                   </h1>
 
                   <p>Home, errands and everyday work, all in one place.</p>
@@ -3560,47 +3559,8 @@ function App() {
                   />
                   Book a service
                 </button>
-              </section>
-
-              {user.role === "customer" && (
-                <FixoraShowcase
-                  services={[
-                    { id: "ac", name: "AC Service", image: "/images/faults/ac-fault.jpg", eta: "Typical arrival · 18 mins", price: "From ₹499" },
-                    { id: "plumbing", name: "Plumbing", serviceTitle: "Plumber", image: "/images/faults/plumbing-fault.jpg", eta: "Typical arrival · 18 mins", price: "From ₹299" },
-                    { id: "electrical", name: "Electrical", serviceTitle: "Electrician", image: "/images/faults/electrical-fault.jpg", eta: "Typical arrival · 22 mins", price: "From ₹299" },
-                    { id: "termite", name: "Termite Control", serviceTitle: "Pest Control", image: "/images/faults/termite-damage.jpg", eta: "Inspection · Today", price: "From ₹799" },
-                    { id: "cleaning", name: "Cleaning", serviceTitle: "Deep Cleaning", image: "/images/faults/cleaning-problem.jpg", eta: "Typical availability · Today", price: "From ₹799" },
-                    { id: "appliance", name: "Appliance Repair", image: "/images/faults/appliance-fault.jpg", eta: "Typical arrival · 25 mins", price: "From ₹399" },
-                  ]}
-                  onChoosePhoto={(file) => {
-                    if (bookingPhotoUrl) URL.revokeObjectURL(bookingPhotoUrl);
-                    setBookingPhotoFile(file);
-                    setBookingPhotoUrl(URL.createObjectURL(file));
-                    setBookingPhotoName(file.name);
-                    setPhotoDiagnosis(null);
-                    setPhotoDiagnosisConfirmed(false);
-                    setBookingMethod("photo");
-                  }}
-                  onAnalyzePhoto={() => { void diagnoseSelectedPhoto(); }}
-                  onUseSamplePhoto={(serviceName) => { setBookingServiceTitle(serviceName); }}
-                  onBookService={(serviceName) => {
-                    setBookingServiceTitle(serviceName);
-                    setSelectedServiceTitle(serviceName);
-                    setBookingMethod("photo");
-                    setPhotoDiagnosis(null);
-                    setPhotoDiagnosisConfirmed(false);
-                    setActiveNav("Book");
-                    setActiveMobileTab("book");
-                    setBookingStep(1);
-                    window.setTimeout(() => document.getElementById("booking-flow")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
-                  }}
-                  onSelectService={(service) => { setBookingServiceTitle(service.name); setSelectedServiceTitle(service.name); }}
-                />
-              )}
-
-              <section className="marketplace-hero">
-                <div className="marketplace-hero-main">
-                  <div className="marketplace-kicker">
+              </section>`r`n<section className="marketplace-hero">
+                <div className="marketplace-hero-main">`r`n<div className="marketplace-kicker">
                     FIXORA · HAR KAAM, EK APP
                   </div>
                   <h2>Anything, Done For You.</h2>

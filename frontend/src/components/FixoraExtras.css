@@ -349,3 +349,9 @@
  .fx-showcase-grid{grid-template-columns:minmax(0,1fr)!important}
  .fx-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+.marketplace-hero .fx-showcase{background:transparent!important;border:0!important;box-shadow:none!important;color:#30291f!important;padding:12px 0!important}
+.marketplace-hero .fx-showcase-heading h2,.marketplace-hero .fx-showcase-heading p,.marketplace-hero .fx-triage h3,.marketplace-hero .fx-triage p{color:#30291f!important}
+.marketplace-hero .fx-triage{background:#fffdf8!important;border:1px solid #e8ddc8!important;box-shadow:0 8px 24px rgba(91,67,35,.08)!important}
+.marketplace-hero .fx-service-area{display:none!important}
+.marketplace-hero .fx-fault-tabs button{background:#f7f0e4!important;color:#51432f!important;border:1px solid #e8ddc8!important}
+.marketplace-hero .fx-fault-tabs button.selected,.marketplace-hero .fx-triage-actions button,.marketplace-hero .fx-book-main{background:#98743d!important;color:white!important}
