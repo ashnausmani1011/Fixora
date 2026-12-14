@@ -1,3 +1,4 @@
+import logging
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -13,6 +14,8 @@ from fixora.realtime import emit_booking_update
 from fixora.services.task_service import create_task
 
 router = APIRouter(prefix="/tasks", tags=["Tasks"])
+
+logger = logging.getLogger(__name__)
 
 @router.get(
     "/my",
@@ -52,10 +55,9 @@ async def create_customer_task(
         try:
             offers = dispatch_task_offers(db, task.id)
         except Exception:
-            # Dispatch fail hone par task fail nahi hona chahiye
-            # Task pending me rahega, baad me retry ho jayega
+            logger.exception("Provider dispatch failed for task_id=%s", task.id)
             db.rollback()
-            pass
+            offers = []
 
         db.refresh(task)
         if offers:
