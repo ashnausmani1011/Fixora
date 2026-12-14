@@ -2130,20 +2130,20 @@ function App() {
               </div>
 
               {bookingStep === 1 && (
-                <div className="fixora-booking-card">
+                <div className="fixora-booking-card" id="booking-flow">
                   <div className="booking-method-picker">
                     <span className="marketplace-eyebrow">BOOK A SERVICE</span>
                     <h2>How would you like to tell us about your issue?</h2>
                     <p>Choose how you want Fixora to understand your request.</p>
-                    <div className="booking-method-options" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 12, margin: "18px 0 24px" }}>
-                      <button type="button" className={bookingMethod === "photo" ? "booking-method-card active" : "booking-method-card"} onClick={() => { setBookingMethod("photo"); setRequest(""); setPhotoDiagnosis(null); setPhotoDiagnosisConfirmed(false); }}>
-                        <Sparkles size={22} /><strong>AI Photo Diagnosis</strong><span>Upload or capture a photo and let AI inspect the issue.</span>
+                    <div className="booking-method-options" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 14, margin: "18px 0 24px" }}>
+                      <button type="button" className={bookingMethod === "photo" ? "booking-method-card active" : "booking-method-card"} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 9, minHeight: 132, padding: "18px 16px", borderRadius: 16, textAlign: "center", cursor: "pointer", width: "100%", border: bookingMethod === "photo" ? "2px solid #8b6cf0" : "1px solid #d9d5e5", background: bookingMethod === "photo" ? "#f5f1ff" : "#fff" }} onClick={() => { setBookingMethod("photo"); setRequest(""); setPhotoDiagnosis(null); setPhotoDiagnosisConfirmed(false); }}>
+                        <Sparkles size={23} /><strong>AI Photo Diagnosis</strong><span>Upload or capture a photo and let AI inspect the issue.</span>
                       </button>
-                      <button type="button" className={bookingMethod === "manual" ? "booking-method-card active" : "booking-method-card"} onClick={() => { setBookingMethod("manual"); setPhotoDiagnosis(null); setPhotoDiagnosisConfirmed(false); }}>
-                        <ClipboardList size={22} /><strong>Describe Manually</strong><span>Explain the problem in your own words. No photo needed.</span>
+                      <button type="button" className={bookingMethod === "manual" ? "booking-method-card active" : "booking-method-card"} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 9, minHeight: 132, padding: "18px 16px", borderRadius: 16, textAlign: "center", cursor: "pointer", width: "100%", border: bookingMethod === "manual" ? "2px solid #8b6cf0" : "1px solid #d9d5e5", background: bookingMethod === "manual" ? "#f5f1ff" : "#fff" }} onClick={() => { setBookingMethod("manual"); setPhotoDiagnosis(null); setPhotoDiagnosisConfirmed(false); }}>
+                        <ClipboardList size={23} /><strong>Describe Manually</strong><span>Explain the problem in your own words. No photo needed.</span>
                       </button>
-                      <button type="button" className={bookingMethod === "both" ? "booking-method-card active" : "booking-method-card"} onClick={() => { setBookingMethod("both"); setPhotoDiagnosis(null); setPhotoDiagnosisConfirmed(false); }}>
-                        <ReceiptText size={22} /><strong>Photo + Description</strong><span>Share a photo and extra details for better context.</span>
+                      <button type="button" className={bookingMethod === "both" ? "booking-method-card active" : "booking-method-card"} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 9, minHeight: 132, padding: "18px 16px", borderRadius: 16, textAlign: "center", cursor: "pointer", width: "100%", border: bookingMethod === "both" ? "2px solid #8b6cf0" : "1px solid #d9d5e5", background: bookingMethod === "both" ? "#f5f1ff" : "#fff" }} onClick={() => { setBookingMethod("both"); setPhotoDiagnosis(null); setPhotoDiagnosisConfirmed(false); }}>
+                        <ReceiptText size={23} /><strong>Photo + Description</strong><span>Share a photo and extra details for better context.</span>
                       </button>
                     </div>
                   </div>
@@ -2176,17 +2176,19 @@ function App() {
                     </div>
                   </div>
 
-                  <div className="fixora-booking-fields">
-                    <p className="photo-service-context">
-                      Add the details needed for {bookingServiceTitle.toLowerCase()}.
-                    </p>
-                    <ServiceSpecificFlow
-                      groupId={bookingGroupId}
-                      serviceTitle={bookingServiceTitle}
-                      value={serviceFlowDetails}
-                      onChange={updateServiceFlowDetails}
-                    />
-                  </div>
+                  {(bookingMethod === "manual" || bookingMethod === "both") && (
+                    <div className="fixora-booking-fields">
+                      <p className="photo-service-context">
+                        Add the details needed for {bookingServiceTitle.toLowerCase()}.
+                      </p>
+                      <ServiceSpecificFlow
+                        groupId={bookingGroupId}
+                        serviceTitle={bookingServiceTitle}
+                        value={serviceFlowDetails}
+                        onChange={updateServiceFlowDetails}
+                      />
+                    </div>
+                  )}
 
                   {(bookingMethod === "manual" || bookingMethod === "both" || (bookingMethod === "photo" && photoDiagnosis && photoDiagnosis.confidence.toLowerCase() !== "high")) && (
                   <div className="booking-description-field" style={{ margin: "18px 0" }}>
@@ -3550,7 +3552,14 @@ function App() {
       setBookingPhotoName("");
       setPhotoDiagnosis(null);
       setPhotoDiagnosisConfirmed(false);
-      setPickupLocation(null);
+      setRequest("");
+      setBookingMethod(null);
+      setActiveNav("Book");
+      setActiveMobileTab("book");
+      setBookingStep(1);
+      window.setTimeout(() => {
+        document.getElementById("booking-flow")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
     }}
   >
     <Sparkles size={16} /> Start with a photo or description
