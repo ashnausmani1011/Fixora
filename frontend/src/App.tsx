@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+﻿import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   LayoutDashboard,
@@ -2166,29 +2166,52 @@ function App() {
                     />
                   </div>
 
-                  {getSamplePhotoForService(bookingServiceTitle) && (
-                    <div className="fixora-photo-drop">
-                      {bookingPhotoUrl ? (
-                        <img src={bookingPhotoUrl} alt="Selected service issue" />
-                      ) : (
-                        <img
-                          src={getSamplePhotoForService(bookingServiceTitle)?.url || ""}
-                          alt={`Sample fault photo for ${bookingServiceTitle}`}
-                        />
-                      )}
-                      <strong>
-                        {bookingPhotoName || getSamplePhotoForService(bookingServiceTitle)?.label || ""}
-                      </strong>
-                      <small>
-                        A photo is required for this service. Upload a clear close-up of the issue,
-                        or use the sample photo below. Do not upload IDs or private documents.
+                  <div className="booking-description-field" style={{ margin: "18px 0" }}>
+                    <label htmlFor="booking-problem-description">
+                      <strong>Describe your problem or requirement</strong>
+                      <small style={{ display: "block", marginTop: 4, color: "#777" }}>
+                        Optional — if the AI understands your photo, you can continue without typing.
                       </small>
-                      <label htmlFor="booking-photo-input">Choose photo / Take photo</label>
+                    </label>
+                    <textarea
+                      id="booking-problem-description"
+                      value={request}
+                      onChange={(event) => setRequest(event.target.value)}
+                      placeholder="Add any extra details you want to share..."
+                      rows={3}
+                      style={{ width: "100%", marginTop: 8, resize: "vertical" }}
+                    />
+                  </div>
+
+                  <div className="fixora-photo-drop">
+                    <strong>Add a photo (optional)</strong>
+                    <small>
+                      Upload a photo, capture one with your camera, or use a relevant sample photo.
+                      You can also continue with text only. Do not upload IDs or private documents.
+                    </small>
+                    {bookingPhotoUrl ? (
+                      <img src={bookingPhotoUrl} alt="Selected service issue" />
+                    ) : getSamplePhotoForService(bookingServiceTitle) ? (
+                      <img
+                        src={getSamplePhotoForService(bookingServiceTitle)?.url || ""}
+                        alt={`Sample fault photo for ${bookingServiceTitle}`}
+                      />
+                    ) : (
+                      <div className="photo-empty-state" style={{ padding: 24, textAlign: "center" }}>
+                        <Sparkles size={28} />
+                        <p>No sample image for this service. You can upload or capture your own photo.</p>
+                      </div>
+                    )}
+                    {bookingPhotoName && <strong>{bookingPhotoName}</strong>}
+                    <div className="photo-action-row" style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", marginTop: 12 }}>
+                      <label htmlFor="booking-photo-upload" className="sample-photo-button" style={{ cursor: "pointer" }}>
+                        Upload photo
+                      </label>
                       <input
-                        id="booking-photo-input"
+                        id="booking-photo-upload"
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
-                        capture="environment"
+                        style={{ display: "none" }}
                         onChange={(event) => {
                           const file = event.currentTarget.files?.[0];
                           if (!file) return;
@@ -2198,27 +2221,51 @@ function App() {
                           setBookingPhotoName(file.name);
                           setPhotoDiagnosis(null);
                           setAssistantError("");
+                          event.currentTarget.value = "";
                         }}
                       />
-                      {bookingPhotoFile && (
+                      <label htmlFor="booking-photo-capture" className="sample-photo-button" style={{ cursor: "pointer" }}>
+                        Capture photo
+                      </label>
+                      <input
+                        id="booking-photo-capture"
+                        type="file"
+                        accept="image/*"
+                        capture="environment"
+                        style={{ display: "none" }}
+                        onChange={(event) => {
+                          const file = event.currentTarget.files?.[0];
+                          if (!file) return;
+                          if (bookingPhotoUrl) URL.revokeObjectURL(bookingPhotoUrl);
+                          setBookingPhotoUrl(URL.createObjectURL(file));
+                          setBookingPhotoFile(file);
+                          setBookingPhotoName(file.name);
+                          setPhotoDiagnosis(null);
+                          setAssistantError("");
+                          event.currentTarget.value = "";
+                        }}
+                      />
+                      {getSamplePhotoForService(bookingServiceTitle) && (
                         <button
-                          className="photo-diagnose-button"
                           type="button"
-                          disabled={photoDiagnosisLoading}
-                          onClick={() => void diagnoseSelectedPhoto()}
+                          className="sample-photo-button"
+                          onClick={() => void loadSamplePhoto()}
                         >
-                          {photoDiagnosisLoading ? "Analyzing photo…" : "Analyze photo"}
+                          Use sample photo
                         </button>
                       )}
-                      <button
-                        type="button"
-                        className="sample-photo-button"
-                        onClick={() => void loadSamplePhoto()}
-                      >
-                        Use sample photo (required if no upload)
-                      </button>
                     </div>
-                  )}
+                    {bookingPhotoFile && (
+                      <button
+                        className="photo-diagnose-button"
+                        type="button"
+                        disabled={photoDiagnosisLoading}
+                        onClick={() => void diagnoseSelectedPhoto()}
+                      >
+                        {photoDiagnosisLoading ? "Analyzing photo…" : photoDiagnosis ? "Analyze again" : "Analyze photo"}
+                      </button>
+                    )}
+                  </div>
 
                   {photoDiagnosis && (
                     <div className="photo-diagnosis-result">
@@ -2243,8 +2290,7 @@ function App() {
                       !serviceDate ||
                       !serviceTime ||
                       assistantLoading ||
-                      photoDiagnosisLoading ||
-                      (Boolean(getSamplePhotoForService(bookingServiceTitle)) && !bookingPhotoFile)
+                      photoDiagnosisLoading
                     }
                     onClick={() =>
                       startBookingDiagnosis(
@@ -5199,10 +5245,3 @@ function App() {
 }
 
 export default App;
-
-
-
-
-
-
-
