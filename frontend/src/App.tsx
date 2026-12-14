@@ -1,4 +1,4 @@
-﻿import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   LayoutDashboard,
@@ -509,7 +509,7 @@ function estimateCostFor(serviceName: string): CostEstimate {
 }
 
 function formatRupees(amount: number) {
-  return `â‚¹${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(amount)}`;
+  return `₹${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(amount)}`;
 }
 
 type SpeechResultEvent = {
@@ -2207,7 +2207,7 @@ function App() {
                           disabled={photoDiagnosisLoading}
                           onClick={() => void diagnoseSelectedPhoto()}
                         >
-                          {photoDiagnosisLoading ? "Analyzing photoâ€¦" : "Analyze photo"}
+                          {photoDiagnosisLoading ? "Analyzing photo…" : "Analyze photo"}
                         </button>
                       )}
                       <button
@@ -2274,7 +2274,7 @@ function App() {
                     </p>
                   </div>
                   {assistantLoading && (
-                    <p className="assistant-status">Checking your requestâ€¦</p>
+                    <p className="assistant-status">Checking your request…</p>
                   )}
                   {assistantError && (
                     <p className="assistant-error" role="alert">
@@ -2469,7 +2469,7 @@ function App() {
                           onClick={() => void handleCreateTask()}
                         >
                           {taskCreating
-                            ? "Sending requestâ€¦"
+                            ? "Sending request…"
                             : "Confirm request"}
                         </button>
                       )}
@@ -2505,7 +2505,7 @@ function App() {
                                 {booking.distance_km == null ? "Nearby" : `${booking.distance_km.toFixed(1)} km away`}
                               </p>
                               <p className="provider-choice-price">
-                                Estimated price · â‚¹{booking.cost_tracking.estimated_min}–â‚¹{booking.cost_tracking.estimated_max}
+                                Estimated price · ₹{booking.cost_tracking.estimated_min}–₹{booking.cost_tracking.estimated_max}
                               </p>
                             </div>
                             <button
@@ -2529,7 +2529,7 @@ function App() {
                     </div>
                   ) : (
                     <div className="provider-choice-pending" role="status">
-                      <strong>Finding available providersâ€¦</strong>
+                      <strong>Finding available providers…</strong>
                       <p>Weâ€™ll show verified providers here as soon as matching is ready.</p>
                       <button type="button" className="secondary-button" onClick={() => void refreshTasks()} disabled={tasksLoading}>
                         {tasksLoading ? "Refreshing..." : "Refresh providers"}
@@ -3281,7 +3281,7 @@ function App() {
                               <td>
                                 {task.provider_assignments.length === 0 ? (
                                   <span className="admin-task-dispatch-empty">
-                                    {task.status === "pending" ? "Matching providersâ€¦" : "No provider yet"}
+                                    {task.status === "pending" ? "Matching providers…" : "No provider yet"}
                                   </span>
                                 ) : (
                                   <div className="admin-task-dispatch-list">
@@ -3766,7 +3766,7 @@ function App() {
                 {booking.distance_km == null ? "Nearby" : `${booking.distance_km.toFixed(1)} km away`}
               </p>
               <strong>
-                â‚¹{booking.cost_tracking.estimated_min}–â‚¹{booking.cost_tracking.estimated_max}
+                ₹{booking.cost_tracking.estimated_min}–₹{booking.cost_tracking.estimated_max}
               </strong>
             </div>
             <button
@@ -4169,7 +4169,7 @@ function App() {
                       ? "Listening for your request"
                       : "Speak your request"
                   }
-                  title={voiceListening ? "Listeningâ€¦" : "Speak your request"}
+                  title={voiceListening ? "Listening…" : "Speak your request"}
                 >
                   <Mic size={15} />
                 </button>
@@ -4338,7 +4338,7 @@ function App() {
                 {booking.distance_km == null ? "Nearby" : `${booking.distance_km.toFixed(1)} km away`}
               </p>
               <strong>
-                â‚¹{booking.cost_tracking.estimated_min}–â‚¹{booking.cost_tracking.estimated_max}
+                ₹{booking.cost_tracking.estimated_min}–₹{booking.cost_tracking.estimated_max}
               </strong>
             </div>
             <button
@@ -4461,7 +4461,7 @@ function App() {
                   </div>
                   <Suspense
                     fallback={
-                      <p className="assistant-status">Loading your live mapâ€¦</p>
+                      <p className="assistant-status">Loading your live map…</p>
                     }
                   >
                     <div className="live-tracking-grid">
