@@ -1289,7 +1289,7 @@ function App() {
       // that service's own form, date and time controls before diagnosis.
       const simpleServiceQuery = message
         .toLowerCase()
-        .replace(/[â€™']/g, "")
+        .replace(/[’']/g, "")
         .replace(/[^a-z0-9\s/-]/g, " ")
         .replace(/\s+/g, " ")
         .trim()
@@ -2082,7 +2082,7 @@ function App() {
               <div className="fixora-booking-heading">
                 <div>
                   <span className="marketplace-eyebrow">BOOK A FIX</span>
-                  <h1>Letâ€™s get it sorted.</h1>
+                  <h1>Let’s get it sorted.</h1>
                   <p>
                     Three short steps. Add details only if the assistant needs
                     them.
@@ -2270,7 +2270,7 @@ function App() {
                     <h2>Preparing your service details</h2>
                     <p>
                       The assistant uses your chosen service and short
-                      description to identify whatâ€™s needed.
+                      description to identify what’s needed.
                     </p>
                   </div>
                   {assistantLoading && (
@@ -2433,7 +2433,7 @@ function App() {
                         <span className="marketplace-eyebrow">FINAL STEP</span>
                         <h2>Where should the provider arrive?</h2>
                         <p>
-                          Weâ€™ll use this pickup point to check availability and
+                          We’ll use this pickup point to check availability and
                           travel distance.
                         </p>
                       </div>
@@ -2450,7 +2450,7 @@ function App() {
                           {formatRupees(bookingEstimate.estimated_max)}
                         </strong>
                         <small>
-                          Indicative only. Confirm the providerâ€™s agreed quote
+                          Indicative only. Confirm the provider’s agreed quote
                           before work begins; Fixora does not collect payment
                           here.
                         </small>
@@ -2458,7 +2458,7 @@ function App() {
 
                       <p className="booking-payment-note">
                         <ShieldCheck size={15} /> No payment is collected here.
-                        Confirm the providerâ€™s quote before work begins.
+                        Confirm the provider’s quote before work begins.
                       </p>
 
                       {pickupLocation && (
@@ -2530,7 +2530,7 @@ function App() {
                   ) : (
                     <div className="provider-choice-pending" role="status">
                       <strong>Finding available providers…</strong>
-                      <p>Weâ€™ll show verified providers here as soon as matching is ready.</p>
+                      <p>We’ll show verified providers here as soon as matching is ready.</p>
                       <button type="button" className="secondary-button" onClick={() => void refreshTasks()} disabled={tasksLoading}>
                         {tasksLoading ? "Refreshing..." : "Refresh providers"}
                       </button>
@@ -3428,7 +3428,7 @@ function App() {
                   <h2>Anything, Done For You.</h2>
                   <p>
                     Pick a service, or tell us what needs doing in a few words.
-                    Weâ€™ll help arrange the right next step.
+                    We’ll help arrange the right next step.
                   </p>
 
                   <div className="fixora-command-row" id="fixora-command">
@@ -3665,7 +3665,7 @@ function App() {
                                       <span>
                                         {assistantResponse.extracted_details.category_name?.toLowerCase() ===
                                         "document delivery"
-                                          ? "Recipientâ€™s delivery area"
+                                          ? "Recipient’s delivery area"
                                           : "Drop-off area"}
                                       </span>
                                       <input
@@ -3882,7 +3882,7 @@ function App() {
                   </div>
                   <span className="quick-booking-note">
                     Flexible finish? We plan with a typical duration; providers
-                    mark the job done when itâ€™s done.
+                    mark the job done when it’s done.
                   </span>
                 </div>
 
@@ -4142,7 +4142,7 @@ function App() {
                 <div>
                   <h3>Describe a job</h3>
                   <p>
-                    A short description is enough. Weâ€™ll work out the service,
+                    A short description is enough. We’ll work out the service,
                     schedule and next step.
                   </p>
                 </div>
@@ -4249,7 +4249,7 @@ function App() {
                                   <span>
                                     {assistantResponse.extracted_details.category_name?.toLowerCase() ===
                                     "document delivery"
-                                      ? "Recipientâ€™s delivery area"
+                                      ? "Recipient’s delivery area"
                                       : "Drop-off area"}
                                   </span>
                                   <input
