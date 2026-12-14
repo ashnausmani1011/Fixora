@@ -293,3 +293,59 @@
 @media(prefers-reduced-motion:reduce) { .fx-dock-heading>span i { animation:none; } .fx-service-card,.fx-triage-actions button { transition:none; } }
 .public-snap-fix { width: min(1180px, calc(100% - 32px)); margin: 34px auto; }
 .public-snap-fix .fx-showcase { margin: 0; }
+
+/* FIXORA LIGHT LAVENDER THEME MATCH */
+.fx-showcase,.fx-command-dock{
+  --fx-primary:#8061cc;
+  --fx-primary-light:#a78bfa;
+  --fx-surface:#ffffff;
+  --fx-surface-raised:#f7f4ff;
+  --fx-text:#29233d;
+  --fx-muted:#77718a;
+  color:#29233d!important;
+  background:linear-gradient(145deg,#ffffff,#f7f4ff)!important;
+  border:1px solid #e8defb!important;
+  box-shadow:0 12px 35px rgba(105,77,160,.09)!important;
+}
+.fx-triage,.fx-service-area{
+  background:rgba(255,255,255,.88)!important;
+  border:1px solid #e9e1f7!important;
+}
+.fx-showcase h2,.fx-showcase h3,.fx-service-heading h3,
+.fx-triage h3,.fx-command-dock h3{
+  color:#29233d!important;
+}
+.fx-showcase-heading h2 span{color:#8061cc!important}
+.fx-showcase-heading p,.fx-triage>p{color:#77718a!important;opacity:1!important}
+.fx-eyebrow,.fx-triage-top,.fx-dock-heading strong{color:#8061cc!important}
+.fx-fault-tabs button{
+  color:#51456c!important;background:#f7f3ff!important;
+  border:1px solid #e4d9f7!important;
+}
+.fx-fault-tabs button.selected{
+  color:#fff!important;background:#8061cc!important;
+}
+.fx-triage-meta{color:#665b80!important;border-color:#eee7f8!important}
+.fx-triage-actions button,.fx-book-main{
+  background:linear-gradient(110deg,#8061cc,#a17add)!important;
+  color:#fff!important;border:0!important;
+}
+.fx-service-card{
+  color:#29233d!important;background:#fff!important;
+  border:1px solid #e9e1f7!important;
+  box-shadow:0 6px 18px rgba(105,77,160,.08)!important;
+}
+.fx-service-card span{color:#77718a!important}
+.fx-service-card small{color:#8061cc!important}
+.fx-dock-meta span,.fx-technician,.fx-skill-list span{
+  background:#f7f3ff!important;color:#51456c!important;border-color:#e7ddf7!important;
+}
+.fx-verified{color:#16845b!important}
+.fx-dispatch,.fx-dock-heading>span{color:#16845b!important}
+.fx-showcase,.fx-service-area,.fx-triage{min-width:0}
+.fx-fault-tabs{scrollbar-width:none}
+.fx-fault-tabs::-webkit-scrollbar{display:none}
+@media(max-width:760px){
+ .fx-showcase-grid{grid-template-columns:minmax(0,1fr)!important}
+ .fx-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
