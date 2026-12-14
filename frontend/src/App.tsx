@@ -646,6 +646,7 @@ function App() {
   );
   const [photoDiagnosisLoading, setPhotoDiagnosisLoading] = useState(false);
   const [photoDiagnosisConfirmed, setPhotoDiagnosisConfirmed] = useState(false);
+  const [photoDiagnosisEdit, setPhotoDiagnosisEdit] = useState("");
   const [bookingStep, setBookingStep] = useState(1);
   const [bookingMethod, setBookingMethod] = useState<"photo" | "manual" | "both" | null>(null);
   const [deliveryDestination, setDeliveryDestination] = useState("");
@@ -1364,7 +1365,7 @@ function App() {
         setAssistantLoading(false);
       }
     },
-    [activeNav, assistantLoading, conversationId, profileLanguage, request],
+    [activeNav, assistantLoading, conversationId, pickupLocation, profileLanguage, request],
   );
 
   useEffect(() => {
@@ -1383,6 +1384,7 @@ function App() {
       setBookingPhotoFile(null);
       setBookingPhotoName("");
       setPhotoDiagnosis(null);
+      setPhotoDiagnosisEdit("");
       setPhotoDiagnosisConfirmed(false);
       setPickupLocation(null);      setRequest(message);
       setAssistantResponse(null);
@@ -1526,6 +1528,7 @@ function App() {
     setPhotoDiagnosisLoading(true);
     setAssistantError("");
     setPhotoDiagnosis(null);
+    setPhotoDiagnosisEdit("");
     setPhotoDiagnosisConfirmed(false);
     try {
       const diagnosis = await photoDiagnosisApi.diagnose(
@@ -1534,6 +1537,7 @@ function App() {
         profileLanguage,
       );
       setPhotoDiagnosis(diagnosis);
+      setPhotoDiagnosisEdit(diagnosis.diagnosis);
       setRequest(
         diagnosis.confidence.toLowerCase() === "high"
           ? `Photo diagnosis: ${diagnosis.diagnosis}${diagnosis.safety_note ? ` Safety note: ${diagnosis.safety_note}` : ""}`
@@ -2136,13 +2140,13 @@ function App() {
                     <h2>How would you like to tell us about your issue?</h2>
                     <p>Choose how you want Fixora to understand your request.</p>
                     <div className="booking-method-options" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 14, margin: "18px 0 24px" }}>
-                      <button type="button" className={bookingMethod === "photo" ? "booking-method-card active" : "booking-method-card"} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 9, minHeight: 132, padding: "18px 16px", borderRadius: 16, textAlign: "center", cursor: "pointer", width: "100%", border: bookingMethod === "photo" ? "2px solid #8b6cf0" : "1px solid #d9d5e5", background: bookingMethod === "photo" ? "#f5f1ff" : "#fff" }} onClick={() => { setBookingMethod("photo"); setRequest(""); setPhotoDiagnosis(null); setPhotoDiagnosisConfirmed(false); }}>
+                      <button type="button" className={bookingMethod === "photo" ? "booking-method-card active" : "booking-method-card"} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 9, minHeight: 132, padding: "18px 16px", borderRadius: 16, textAlign: "center", cursor: "pointer", width: "100%", border: bookingMethod === "photo" ? "2px solid #8b6cf0" : "1px solid #d9d5e5", background: bookingMethod === "photo" ? "linear-gradient(135deg,#eee7ff,#f8f5ff)" : "#fff" }} onClick={() => { setBookingMethod("photo"); setRequest(""); setPhotoDiagnosis(null); setPhotoDiagnosisEdit(""); setPhotoDiagnosisConfirmed(false); }}>
                         <Sparkles size={23} /><strong>AI Photo Diagnosis</strong><span>Upload or capture a photo and let AI inspect the issue.</span>
                       </button>
-                      <button type="button" className={bookingMethod === "manual" ? "booking-method-card active" : "booking-method-card"} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 9, minHeight: 132, padding: "18px 16px", borderRadius: 16, textAlign: "center", cursor: "pointer", width: "100%", border: bookingMethod === "manual" ? "2px solid #8b6cf0" : "1px solid #d9d5e5", background: bookingMethod === "manual" ? "#f5f1ff" : "#fff" }} onClick={() => { setBookingMethod("manual"); setPhotoDiagnosis(null); setPhotoDiagnosisConfirmed(false); }}>
+                      <button type="button" className={bookingMethod === "manual" ? "booking-method-card active" : "booking-method-card"} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 9, minHeight: 132, padding: "18px 16px", borderRadius: 16, textAlign: "center", cursor: "pointer", width: "100%", border: bookingMethod === "manual" ? "2px solid #3b91c9" : "1px solid #d9d5e5", background: bookingMethod === "manual" ? "linear-gradient(135deg,#e8f5ff,#f5fbff)" : "#fff" }} onClick={() => { setBookingMethod("manual"); setPhotoDiagnosis(null); setPhotoDiagnosisEdit(""); setPhotoDiagnosisConfirmed(false); }}>
                         <ClipboardList size={23} /><strong>Describe Manually</strong><span>Explain the problem in your own words. No photo needed.</span>
                       </button>
-                      <button type="button" className={bookingMethod === "both" ? "booking-method-card active" : "booking-method-card"} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 9, minHeight: 132, padding: "18px 16px", borderRadius: 16, textAlign: "center", cursor: "pointer", width: "100%", border: bookingMethod === "both" ? "2px solid #8b6cf0" : "1px solid #d9d5e5", background: bookingMethod === "both" ? "#f5f1ff" : "#fff" }} onClick={() => { setBookingMethod("both"); setPhotoDiagnosis(null); setPhotoDiagnosisConfirmed(false); }}>
+                      <button type="button" className={bookingMethod === "both" ? "booking-method-card active" : "booking-method-card"} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 9, minHeight: 132, padding: "18px 16px", borderRadius: 16, textAlign: "center", cursor: "pointer", width: "100%", border: bookingMethod === "both" ? "2px solid #3aaf80" : "1px solid #d9d5e5", background: bookingMethod === "both" ? "linear-gradient(135deg,#e8f8f1,#f5fffa)" : "#fff" }} onClick={() => { setBookingMethod("both"); setPhotoDiagnosis(null); setPhotoDiagnosisEdit(""); setPhotoDiagnosisConfirmed(false); }}>
                         <ReceiptText size={23} /><strong>Photo + Description</strong><span>Share a photo and extra details for better context.</span>
                       </button>
                     </div>
@@ -2247,6 +2251,8 @@ function App() {
                           setBookingPhotoFile(file);
                           setBookingPhotoName(file.name);
                           setPhotoDiagnosis(null);
+                          setPhotoDiagnosisEdit("");
+                          setPhotoDiagnosisConfirmed(false);
                           setAssistantError("");
                           event.currentTarget.value = "";
                         }}
@@ -2268,6 +2274,8 @@ function App() {
                           setBookingPhotoFile(file);
                           setBookingPhotoName(file.name);
                           setPhotoDiagnosis(null);
+                          setPhotoDiagnosisEdit("");
+                          setPhotoDiagnosisConfirmed(false);
                           setAssistantError("");
                           event.currentTarget.value = "";
                         }}
@@ -2296,9 +2304,21 @@ function App() {
                   )}
 
                   {(bookingMethod === "photo" || bookingMethod === "both") && photoDiagnosis && (
-                    <div className="photo-diagnosis-result">
+                    <div className="photo-diagnosis-result" style={{ background: "linear-gradient(135deg, #f4efff 0%, #eef8ff 100%)", border: "1px solid #c9b8f4", borderLeft: "5px solid #8064d8", borderRadius: 16, padding: 18, boxShadow: "0 8px 24px rgba(87, 62, 145, 0.10)" }}>
                       <span>AI photo check · {photoDiagnosis.confidence} confidence</span>
-                      <p>{photoDiagnosis.diagnosis}</p>
+                      <label style={{ display: "grid", gap: 7, margin: "12px 0", color: "#43345f", fontWeight: 650 }}>
+                        Edit AI diagnosis (optional)
+                        <textarea
+                          value={photoDiagnosisEdit}
+                          onChange={(event) => {
+                            setPhotoDiagnosisEdit(event.target.value);
+                            setPhotoDiagnosisConfirmed(false);
+                          }}
+                          rows={3}
+                          style={{ width: "100%", boxSizing: "border-box", border: "1px solid #c9b8f4", borderRadius: 12, padding: "11px 13px", background: "#fff", color: "#29223b", font: "inherit", resize: "vertical" }}
+                          aria-label="Edit AI diagnosis"
+                        />
+                      </label>
                       <strong>
                         Estimated service price: {formatRupees(photoDiagnosis.cost_estimate.estimated_min)}
                         {photoDiagnosis.cost_estimate.estimated_min !== photoDiagnosis.cost_estimate.estimated_max
@@ -2318,7 +2338,7 @@ function App() {
                           <button
                             type="button"
                             className="secondary-button"
-                            disabled={photoDiagnosis.confidence.toLowerCase() === "medium" && !request.trim()}
+                            disabled={!photoDiagnosisEdit.trim() || (photoDiagnosis.confidence.toLowerCase() === "medium" && !request.trim())}
                             onClick={() => {
                               setPhotoDiagnosisConfirmed(true);
                               setAssistantError("");
@@ -2360,9 +2380,9 @@ function App() {
                       startBookingDiagnosis(
                         bookingServiceTitle,
                         bookingMethod === "photo"
-                          ? `Customer-approved photo diagnosis: ${photoDiagnosis?.diagnosis ?? ""}. Customer clarification: ${request.trim()}`
+                          ? `Customer-approved photo diagnosis: ${photoDiagnosisEdit.trim() || photoDiagnosis?.diagnosis || ""}. Customer clarification: ${request.trim()}`
                           : photoDiagnosis?.confidence.toLowerCase() === "medium"
-                            ? `Photo suggests: ${photoDiagnosis.diagnosis}. Customer description: ${request.trim()}`
+                            ? `Photo suggests: ${photoDiagnosisEdit.trim() || photoDiagnosis.diagnosis}. Customer description: ${request.trim()}`
                             : request.trim()
                       )
                     }
