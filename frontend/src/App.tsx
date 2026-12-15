@@ -1230,7 +1230,8 @@ function App() {
       setProviderSelectionNotice(
         `${booking.provider_name} has your request. Their dashboard will update now.`,
       );
-      await refreshTasks();
+      setSelectingProviderId(null);
+      void refreshTasks();
     } catch (error) {
       setProviderSelectionError(
         error instanceof Error ? error.message : "Unable to select this provider.",
