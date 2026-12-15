@@ -155,8 +155,16 @@ def _provider_candidates(db: Session, task: Task) -> list[tuple[Provider, User, 
 
         candidates.append((provider, user, experience, distance, availability_basis))
 
+    requirements = task.special_requirements or {}
+    emergency = requirements.get("emergency_express") or requirements.get("emergency") or {}
+    is_express = bool(
+        emergency is True
+        or (isinstance(emergency, dict) and emergency.get("enabled"))
+        or requirements.get("express_30_min")
+    )
     candidates.sort(
         key=lambda item: (
+            -int(is_express),  # Express jobs are dispatched ahead of standard jobs.
             -((item[0].rating_sum / item[0].rating_count) if item[0].rating_count else 4.7),
             item[3],
             -item[2],
@@ -220,6 +228,16 @@ def _create_next_offer_batch(db: Session, task: Task) -> list[Booking]:
                 "experience_level": experience,
                 "availability_basis": availability_basis,
                 "category_name": category.name if category else "Service",
+                "emergency_express": bool(
+                    (task.special_requirements or {}).get("express_30_min")
+                    or (isinstance((task.special_requirements or {}).get("emergency_express"), dict)
+                        and (task.special_requirements or {}).get("emergency_express", {}).get("enabled"))
+                ),
+                "arrival_target_minutes": 30 if (
+                    (task.special_requirements or {}).get("express_30_min")
+                    or (isinstance((task.special_requirements or {}).get("emergency_express"), dict)
+                        and (task.special_requirements or {}).get("emergency_express", {}).get("enabled"))
+                ) else None,
             },
             run_id=None,
         )

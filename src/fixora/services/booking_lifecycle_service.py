@@ -121,6 +121,31 @@ def advance_booking_status(
                     timezone.utc
                 ).isoformat()
                 requirements["cost_tracking"] = cost_tracking
+
+                # Issue a persistent digital warranty record on successful completion.
+                # Stored in Task.special_requirements JSON to avoid a schema migration.
+                import secrets
+                warranty = requirements.get("service_warranty")
+                if not isinstance(warranty, dict) or not warranty.get("token"):
+                    category = db.get(__import__(
+                        "fixora.database.service_categories",
+                        fromlist=["ServiceCategory"]
+                    ).ServiceCategory, task.category_id)
+                    category_name = category.name if category else "Service"
+                    token = secrets.token_urlsafe(24)
+                    issued_at = datetime.now(timezone.utc)
+                    warranty = {
+                        "token": token,
+                        "service": category_name,
+                        "days": 30,
+                        "issued_at": issued_at.isoformat(),
+                        "expires_at": (issued_at + __import__("datetime").timedelta(days=30)).isoformat(),
+                        "booking_id": str(booking.id),
+                        "status": "active",
+                        "qr_payload": f"fixora://warranty/{token}",
+                        "revisit_eligible": True,
+                    }
+                requirements["service_warranty"] = warranty
                 task.special_requirements = requirements
 
             secure_handoff = requirements.get("secure_handoff")
