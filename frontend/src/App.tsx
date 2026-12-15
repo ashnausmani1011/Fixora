@@ -468,6 +468,17 @@ function getSamplePhotoForService(serviceTitle: string): { url: string; label: s
   ) ?? null;
 }
 
+// Photorealistic illustrative sample outcomes for the before/after demo.
+function getSampleAfterPhotoForService(serviceTitle: string): string | null {
+  const name = serviceTitle.toLowerCase();
+  if (/(electric|wiring|switchboard|socket)/.test(name)) return "/images/after/electrical-repaired.jpg";
+  if (/(ac |ac$|air conditioner|air conditioning)/.test(name)) return "/images/after/ac-repaired.jpg";
+  if (/(plumb|tap|pipe|leak|drain)/.test(name)) return "/images/after/plumbing-repaired.jpg";
+  if (/(washing machine|refrigerator|fridge|microwave|appliance)/.test(name)) return "/images/after/appliance-repaired.jpg";
+  if (/(clean)/.test(name)) return "/images/after/cleaning-restored.jpg";
+  if (/(termite|pest|wood)/.test(name)) return "/images/after/termite-treated.jpg";
+  return null;
+}
 const serviceCount = serviceCategories.reduce(
   (total, category) => total + category.services.length,
   0,
@@ -2355,6 +2366,7 @@ function App() {
                     {bookingPhotoUrl && (
                       <BeforeAfterSlider
                         beforeImage={bookingPhotoUrl}
+                        afterImage={getSampleAfterPhotoForService(bookingServiceTitle) || undefined}
                         title={bookingServiceTitle}
                         resolutionSummary="Illustrative preview only. Actual repair results depend on the service provider."
                       />
