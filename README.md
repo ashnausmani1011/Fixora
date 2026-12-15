@@ -288,11 +288,11 @@ Do not place backend secrets in frontend environment variables.
 
 The deployed frontend and backend must both be available over HTTPS.
 
-**Deployment URLs will be added here after successful production deployment.**
+**Production deployment:** Fixora frontend and backend are hosted separately.
 
-- Frontend: To be added
-- Backend API: To be added
-- API Documentation: To be added
+- Frontend: https://fixora-1-f23p.onrender.com
+- Backend API: https://fixora-production-77879133.up.railway.app
+- API Documentation: https://fixora-production-77879133.up.railway.app/docs
 
 ---
 

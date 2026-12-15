@@ -1,4 +1,4 @@
-from sqlalchemy import select
+﻿from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from fixora.database.bookings import Booking
@@ -20,7 +20,7 @@ def get_provider_bookings(
             Booking.provider_id == provider_id,
             Task.special_requirements["fixora_app_version"].as_integer() == 1,
         )
-        .order_by(Booking.scheduled_start.desc())
+        .order_by(Task.created_at.desc())
     )
 
     rows = db.execute(statement).all()

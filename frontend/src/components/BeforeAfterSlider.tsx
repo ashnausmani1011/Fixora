@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import './FixoraExtras.css';
 
 interface BeforeAfterSliderProps {
@@ -15,8 +15,8 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   afterImage,
   title,
   beforeLabel = 'Before (Fault)',
-  afterLabel = 'After (Preview)',
-  resolutionSummary = 'Illustrative restored-state preview. Actual repair must be verified.',
+  afterLabel = 'Sample outcome',
+  resolutionSummary = 'Photorealistic illustrative sample only — not a record of a completed Fixora job.',
 }) => {
   const [position, setPosition] = useState<number>(52);
   const [beforeError, setBeforeError] = useState(false);
@@ -29,6 +29,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         <span>Drag slider ({position}%)</span>
       </div>
 
+      <p className="fx-ba-disclaimer">{resolutionSummary}</p>
       <div className="fx-ba-stage">
         <div className="fx-ba-after">
           {afterImage && !afterError ? (
@@ -39,9 +40,8 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
             />
           ) : (
             <div className="fx-ba-restored-panel">
-              <div className="fx-ba-check">✓</div>
-              <strong>Illustrative After Preview</strong>
-              <p>{resolutionSummary}</p>
+              <strong>After sample unavailable</strong>
+              <p>No photo-realistic outcome sample is available for this service yet.</p>
             </div>
           )}
           <span className="fx-ba-badge fx-ba-badge-after">{afterLabel}</span>

@@ -1,7 +1,6 @@
 import { useState, type ComponentType } from 'react'
 import { ArrowRight, CalendarDays, CheckCircle2, ClipboardList, House, MapPin, ShieldCheck, UserRound, Wrench, Clock3, type LucideProps } from 'lucide-react'
 import './PublicLanding.css'
-import { FixoraShowcase } from './components/FixoraShowcase'
 
 type Service = { title: string; detail: string }
 type Category = { id: string; title: string; detail: string; tone: string; icon: ComponentType<LucideProps>; services: readonly Service[] }
@@ -52,20 +51,6 @@ export default function PublicInfoLanding({ categories, onLogin }: Props) {
           </div>
           <div className="public-art-tracking"><Clock3 size={14} /><span>One place for booking updates</span></div>
         </div>
-      </section>
-
-      <section className="public-snap-fix" aria-label="Try Fixora photo diagnosis before signing in">
-        <FixoraShowcase
-          services={[
-            { id: 'ac', name: 'AC Service', image: '/images/faults/ac-fault.jpg', eta: 'Explore AC repair', price: 'From ₹499' },
-            { id: 'plumbing', name: 'Plumbing', serviceTitle: 'Plumber', image: '/images/faults/plumbing-fault.jpg', eta: 'Explore plumbing', price: 'From ₹299' },
-            { id: 'electrical', name: 'Electrical', serviceTitle: 'Electrician', image: '/images/faults/electrical-fault.jpg', eta: 'Explore electrical', price: 'From ₹299' },
-            { id: 'termite', name: 'Termite Control', serviceTitle: 'Pest Control', image: '/images/faults/termite-damage.jpg', eta: 'Explore pest control', price: 'From ₹799' },
-            { id: 'cleaning', name: 'Cleaning', serviceTitle: 'Deep Cleaning', image: '/images/faults/cleaning-problem.jpg', eta: 'Explore cleaning', price: 'From ₹799' },
-            { id: 'appliance', name: 'Appliance Repair', image: '/images/faults/appliance-fault.jpg', eta: 'Explore appliance repair', price: 'From ₹399' },
-          ]}
-          onBookService={() => onLogin()}
-        />
       </section>
 
       <section className="public-services" id="landing-services">
