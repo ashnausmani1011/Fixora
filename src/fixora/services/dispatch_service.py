@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -22,6 +23,27 @@ from fixora.services.firebase_notification_service import send_user_notification
 
 INDIA_TZ = ZoneInfo("Asia/Kolkata")
 OFFER_LIFETIME = timedelta(minutes=10)
+
+# Demo dispatch can accept bookings at any hour. Set this to "false" in a
+# production marketplace that must strictly enforce each provider's roster.
+FIXORA_24_7_DISPATCH = os.getenv("FIXORA_24_7_DISPATCH", "true").strip().lower() in {
+    "1", "true", "yes", "on"
+}
+
+# Legacy/public catalogue labels mapped to the closest canonical skill so
+# older category rows do not silently produce zero candidates.
+SERVICE_SKILL_FALLBACKS = {
+    "cleaning": ("deep cleaning",),
+    "delivery": ("parcel delivery",),
+    "form filling": ("form filling help",),
+    "shopping": ("shopping help",),
+    "full-day assistant": ("everyday errand",),
+    "vehicle assistance": ("car service drop", "car wash"),
+    "bike wash": ("car wash",),
+    "car wash pick & drop": ("car wash",),
+    "puc / insurance / fastag": ("puc / pollution check",),
+    "petrol / cng fill": ("fuel delivery",),
+}
 _OPEN_BOOKING_STATUSES = (
     "waiting_customer_choice",
     "proposed",
@@ -50,12 +72,25 @@ def _provider_candidates(db: Session, task: Task) -> list[tuple[Provider, User, 
     local_start = _aware_utc(task.window_start).astimezone(INDIA_TZ)
     local_end = local_start + timedelta(minutes=task.duration_min)
     weekday = local_start.isoweekday()
+    category = db.get(ServiceCategory, task.category_id)
+    category_name = category.name.casefold() if category else ""
+    fallback_names = SERVICE_SKILL_FALLBACKS.get(category_name, ())
+    skill_category_ids = [task.category_id]
+    if fallback_names:
+        skill_category_ids.extend(
+            db.scalars(
+                select(ServiceCategory.id).where(
+                    ServiceCategory.name.in_(fallback_names)
+                )
+            ).all()
+        )
+
     eligible = db.execute(
         select(Provider, User, ProviderSkill.experience_level)
         .join(User, User.id == Provider.user_id)
         .join(ProviderSkill, ProviderSkill.provider_id == Provider.user_id)
         .where(
-            ProviderSkill.category_id == task.category_id,
+            ProviderSkill.category_id.in_(skill_category_ids),
             Provider.verification_status == ProviderVerificationStatus.APPROVED,
             User.role == UserRole.PROVIDER,
             User.is_synthetic.is_(False),
@@ -65,7 +100,7 @@ def _provider_candidates(db: Session, task: Task) -> list[tuple[Provider, User, 
         return []
 
     provider_ids = [provider.user_id for provider, _user, _level in eligible]
-    schedule_rows = db.scalars(
+    schedule_rows = [] if FIXORA_24_7_DISPATCH else db.scalars(
         select(ProviderAvailability).where(ProviderAvailability.provider_id.in_(provider_ids))
     ).all()
     schedules: dict[object, list[ProviderAvailability]] = {}
@@ -107,15 +142,15 @@ def _provider_candidates(db: Session, task: Task) -> list[tuple[Provider, User, 
 
         provider_schedules = schedules.get(provider.user_id, [])
         matching_day = [item for item in provider_schedules if item.weekday == weekday]
-        availability_basis = "schedule"
-        if provider_schedules:
+        availability_basis = "24x7_demo_override" if FIXORA_24_7_DISPATCH else "schedule"
+        if not FIXORA_24_7_DISPATCH and provider_schedules:
             if not any(
                 item.start_time <= local_start.timetz().replace(tzinfo=None)
                 and item.end_time >= local_end.timetz().replace(tzinfo=None)
                 for item in matching_day
             ):
                 continue
-        else:
+        elif not provider_schedules:
             availability_basis = "schedule_not_set"
 
         candidates.append((provider, user, experience, distance, availability_basis))
