@@ -8,14 +8,14 @@ type Category = { id: string; title: string; detail: string; tone: string; icon:
 type Props = { categories: readonly Category[]; onLogin: () => void }
 
 export default function PublicInfoLanding({ categories, onLogin }: Props) {
-  void categories
+  const [expanded, setExpanded] = useState('home-fix')
   const [tab, setTab] = useState('home')
 
 
   const navigate = (next: string) => {
     setTab(next)
     if (next === 'login') { onLogin(); return }
-    const target = next === 'home' ? 'home' : next === 'services' ? 'home' : 'how-fixora-works'
+    const target = next === 'home' ? 'home' : next === 'services' ? 'landing-services' : 'how-fixora-works'
     document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: next === 'home' ? 'start' : 'center' })
   }
 
@@ -67,6 +67,25 @@ export default function PublicInfoLanding({ categories, onLogin }: Props) {
           onBookService={() => onLogin()}
         />
       </section>
+
+      <section className="public-services" id="landing-services">
+        <div className="public-section-heading"><div><span className="public-kicker">HAR KAAM, EK APP</span><h2>One place for the little and big things.</h2><p>Explore the kinds of help Fixora brings together.</p></div></div>
+        <div className="public-category-grid">
+          {categories.map((category) => {
+            const Icon = category.icon
+            const isOpen = expanded === category.id
+            return <article key={category.id} className={'public-category-card tone-' + category.tone + (category.id === 'emergency' ? ' emergency-card' : '')}>
+              <button type="button" className="public-category-header" aria-expanded={isOpen} onClick={() => setExpanded(isOpen ? '' : category.id)}>
+                <span className="public-category-icon"><Icon size={21} /></span>
+                <span className="public-category-title"><strong>{category.title}</strong><small>{category.detail}</small></span>
+                <span className="public-category-count">{category.services.length}</span>
+              </button>
+              {isOpen && <div className="public-service-list">{category.services.map((service) => <div className="public-service-item" key={service.title}><strong>{service.title}</strong><small>{service.detail}</small></div>)}</div>}
+            </article>
+          })}
+        </div>
+      </section>
+
       <section className="public-how-section" id="how-fixora-works">
         <div className="public-how-heading"><span className="public-kicker">A SIMPLE WAY TO GET HELP</span><h2>Clear steps. Less back and forth.</h2><p>Once you sign in, choosing a service and arranging the details is straightforward.</p></div>
         <div className="public-how-grid">
