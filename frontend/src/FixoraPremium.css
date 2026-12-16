@@ -1603,3 +1603,32 @@ button, .nav-item, .icon-button { -webkit-tap-highlight-color: transparent; }
   font-size: 12px;
   line-height: 1.5;
 }
+
+@media print {
+  body.printing-one-receipt * {
+    visibility: hidden !important;
+  }
+
+  body.printing-one-receipt .settlement-card:not(.print-target) {
+    display: none !important;
+  }
+
+  body.printing-one-receipt .settlement-card.print-target,
+  body.printing-one-receipt .settlement-card.print-target .invoice-print,
+  body.printing-one-receipt .settlement-card.print-target .invoice-print * {
+    visibility: visible !important;
+  }
+
+  body.printing-one-receipt .settlement-card.print-target {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    box-shadow: none !important;
+  }
+
+  body.printing-one-receipt .settlement-card.print-target .invoice-print {
+    position: static !important;
+    display: flex !important;
+    width: 100% !important;
+  }
+}

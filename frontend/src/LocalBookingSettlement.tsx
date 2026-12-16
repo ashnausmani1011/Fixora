@@ -126,7 +126,22 @@ export default function LocalBookingSettlement({
     }
   }
 
-  const printReceipt = () => window.print()
+  const printReceipt = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const card = event.currentTarget.closest('.settlement-card') as HTMLElement | null
+  if (!card) return
+
+  card.classList.add('print-target')
+  document.body.classList.add('printing-one-receipt')
+
+  const cleanup = () => {
+    card.classList.remove('print-target')
+    document.body.classList.remove('printing-one-receipt')
+    window.removeEventListener('afterprint', cleanup)
+  }
+
+  window.addEventListener('afterprint', cleanup)
+  window.print()
+}
 
   return (
     <article className="settlement-card">
