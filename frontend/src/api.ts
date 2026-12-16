@@ -1,35 +1,49 @@
-const configuredApiUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || ''
+﻿const configuredApiUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || ''
 const configuredLoopback = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configuredApiUrl)
 const API_BASE_URL = import.meta.env.DEV && (!configuredApiUrl || configuredLoopback)
   ? '/api'
   : configuredApiUrl
-let apiCompatibilityChecked = false
+let apiCompatibilityPromise: Promise<void> | null = null
+
+function ensureApiCompatibility(): Promise<void> {
+  if (!apiCompatibilityPromise) {
+    apiCompatibilityPromise = (async () => {
+      let health: Response
+      try {
+        health = await fetch(`${API_BASE_URL}/health`, { method: 'GET' })
+      } catch {
+        throw new Error('Fixora API is unreachable. Keep the backend running and check the app network.')
+      }
+
+      if (!health.ok) {
+        throw new Error(`Fixora API health check failed (${health.status}).`)
+      }
+
+      const healthInfo = await health.json().catch(() => null)
+      const compatible = healthInfo?.service === 'Fixora API'
+        && healthInfo?.capabilities?.includes('admin-setup-v1')
+
+      if (!compatible) {
+        throw new Error('The API at this address is not the current Fixora backend.')
+      }
+    })().catch((error) => {
+      apiCompatibilityPromise = null
+      throw error
+    })
+  }
+
+  return apiCompatibilityPromise
+}
+
+export function warmupFixoraApi(): Promise<void> {
+  return ensureApiCompatibility()
+}
 
 async function fetchFromFixora(
   path: string,
   options: RequestInit,
 ): Promise<Response> {
-  if (!apiCompatibilityChecked) {
-    let health: Response
-    try {
-      health = await fetch(`${API_BASE_URL}/health`, { method: 'GET' })
-    } catch {
-      throw new Error('Fixora API is unreachable. Keep the backend running and check the app network.')
-    }
-
-    if (!health.ok) {
-      throw new Error(`Fixora API health check failed (${health.status}).`)
-    }
-
-    const healthInfo = await health.json().catch(() => null)
-    const compatible = healthInfo?.service === 'Fixora API'
-      && healthInfo?.capabilities?.includes('admin-setup-v1')
-    if (!compatible) {
-      throw new Error('The API at this address is not the current Fixora backend.')
-    }
-
-    apiCompatibilityChecked = true
-  }
+  await ensureApiCompatibility()
 
   try {
     return await fetch(`${API_BASE_URL}${path}`, options)
@@ -37,7 +51,6 @@ async function fetchFromFixora(
     throw new Error('The connection to Fixora was interrupted. Check the network and retry.')
   }
 }
-
 export type UserRole = 'customer' | 'provider' | 'admin'
 export type PreferredLanguage = 'en' | 'hi' | 'mr' | 'ur' | 'hl'
 
@@ -1007,3 +1020,4 @@ export const bookingChatApi = {
     })
   },
 }
+
