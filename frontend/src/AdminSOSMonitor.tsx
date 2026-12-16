@@ -12,8 +12,10 @@ export default function AdminSOSMonitor() {
   const oscillatorRef = useRef<OscillatorNode | null>(null)
   const gainRef = useRef<GainNode | null>(null)
   const alarmTimerRef = useRef<number | null>(null)
+  const alarmRequestRef = useRef(0)
 
   const stopAlarm = useCallback(() => {
+    alarmRequestRef.current += 1
     if (alarmTimerRef.current !== null) window.clearInterval(alarmTimerRef.current)
     alarmTimerRef.current = null
     try { oscillatorRef.current?.stop() } catch { /* already stopped */ }
@@ -22,9 +24,25 @@ export default function AdminSOSMonitor() {
     gainRef.current = null
   }, [])
 
-  const startAlarm = useCallback(() => {
+  const startAlarm = useCallback(async () => {
     const context = audioRef.current
-    if (!context || context.state !== 'running' || oscillatorRef.current) return
+    if (!context || oscillatorRef.current) return
+
+    const requestId = alarmRequestRef.current
+
+    try {
+      if (context.state !== 'running') await context.resume()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not resume siren sound. Click Enable siren sound.')
+      return
+    }
+
+    if (
+      requestId !== alarmRequestRef.current ||
+      context.state !== 'running' ||
+      oscillatorRef.current
+    ) return
+
     const oscillator = context.createOscillator()
     const gain = context.createGain()
     oscillator.type = 'sawtooth'
