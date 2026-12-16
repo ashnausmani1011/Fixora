@@ -316,19 +316,19 @@ const serviceCategories = [
     services: [
       {
         title: "Emergency Electrician",
-        detail: "Urgent electrical help Â· 30-min target",
+        detail: "Urgent electrical help · 30-min target",
         prompt: "I need an emergency electrician within 30 minutes",
         urgent: true,
       },
       {
         title: "Emergency Plumber",
-        detail: "Urgent plumbing help Â· 30-min target",
+        detail: "Urgent plumbing help · 30-min target",
         prompt: "I need an emergency plumber within 30 minutes",
         urgent: true,
       },
       {
         title: "Emergency Locksmith",
-        detail: "Urgent lockout help Â· 30-min target",
+        detail: "Urgent lockout help · 30-min target",
         prompt: "I need an emergency locksmith within 30 minutes",
         urgent: true,
       },
@@ -451,15 +451,15 @@ const requiresDropoff = (categoryName?: string | null) => {
 
 // Each service preview must show the fault itself, never a technician/person.
 const SAMPLE_SERVICE_PHOTOS: Array<{ match: string[]; url: string; label: string }> = [
-  { match: ["electrician", "electrical", "wiring", "switchboard", "socket"], url: "/images/faults/electrical-fault.jpg", label: "Sample photo Â· damaged electrical switchboard" },
-  { match: ["ac repair", "ac service", "air conditioner", "air conditioning", "split ac"], url: "/images/faults/ac-fault.jpg", label: "Sample photo Â· leaking / dirty AC unit" },
-  { match: ["plumber", "plumbing", "tap", "pipe", "water leakage", "drain"], url: "/images/faults/plumbing-fault.jpg", label: "Sample photo Â· leaking tap / pipe" },
-  { match: ["washing machine", "refrigerator", "fridge", "microwave", "appliance"], url: "/images/faults/appliance-fault.jpg", label: "Sample photo Â· faulty appliance" },
-  { match: ["deep cleaning", "deep clean", "bathroom cleaning", "kitchen cleaning"], url: "/images/faults/cleaning-problem.jpg", label: "Sample photo Â· dirty area to be cleaned" },
-  { match: ["carpenter", "carpentry", "furniture", "woodwork", "door repair"], url: "/images/faults/furniture-damage.jpg", label: "Sample photo Â· damaged furniture" },
-  { match: ["painter", "painting", "wall repair", "damp wall"], url: "/images/faults/wall-paint-damage.jpg", label: "Sample photo Â· peeling wall paint" },
-  { match: ["pest", "termite"], url: "/images/faults/termite-damage.jpg", label: "Sample photo Â· termite-damaged wood" },
-  { match: ["tyre repair", "tire repair", "puncture repair", "flat tyre", "flat tire"], url: "/images/faults/vehicle-tire-damage.jpg", label: "Sample photo Â· damaged vehicle tyre" },
+  { match: ["electrician", "electrical", "wiring", "switchboard", "socket"], url: "/images/faults/electrical-fault.jpg", label: "Sample photo · damaged electrical switchboard" },
+  { match: ["ac repair", "ac service", "air conditioner", "air conditioning", "split ac"], url: "/images/faults/ac-fault.jpg", label: "Sample photo · leaking / dirty AC unit" },
+  { match: ["plumber", "plumbing", "tap", "pipe", "water leakage", "drain"], url: "/images/faults/plumbing-fault.jpg", label: "Sample photo · leaking tap / pipe" },
+  { match: ["washing machine", "refrigerator", "fridge", "microwave", "appliance"], url: "/images/faults/appliance-fault.jpg", label: "Sample photo · faulty appliance" },
+  { match: ["deep cleaning", "deep clean", "bathroom cleaning", "kitchen cleaning"], url: "/images/faults/cleaning-problem.jpg", label: "Sample photo · dirty area to be cleaned" },
+  { match: ["carpenter", "carpentry", "furniture", "woodwork", "door repair"], url: "/images/faults/furniture-damage.jpg", label: "Sample photo · damaged furniture" },
+  { match: ["painter", "painting", "wall repair", "damp wall"], url: "/images/faults/wall-paint-damage.jpg", label: "Sample photo · peeling wall paint" },
+  { match: ["pest", "termite"], url: "/images/faults/termite-damage.jpg", label: "Sample photo · termite-damaged wood" },
+  { match: ["tyre repair", "tire repair", "puncture repair", "flat tyre", "flat tire"], url: "/images/faults/vehicle-tire-damage.jpg", label: "Sample photo · damaged vehicle tyre" },
 ];
 function getSamplePhotoForService(serviceTitle: string): { url: string; label: string } | null {
   const normalized = serviceTitle.toLowerCase().replace(/[^a-z0-9 ]/g, " ");
@@ -524,7 +524,7 @@ function estimateCostFor(serviceName: string): CostEstimate {
 }
 
 function formatRupees(amount: number) {
-  return `â‚¹${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(amount)}`;
+  return `₹${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(amount)}`;
 }
 
 type SpeechResultEvent = {
@@ -1314,7 +1314,7 @@ function App() {
       // that service's own form, date and time controls before diagnosis.
       const simpleServiceQuery = message
         .toLowerCase()
-        .replace(/[â€™']/g, "")
+        .replace(/[’']/g, "")
         .replace(/[^a-z0-9\s/-]/g, " ")
         .replace(/\s+/g, " ")
         .trim()
@@ -1349,7 +1349,7 @@ function App() {
         /\b(deliver|delivery|courier|pickup|send)\b/i.test(message)
       ) {
         setAssistantError(
-          "For private document delivery, choose its service card. The secure flow only asks for pickup and drop-off areasÃƒÂ¢Ã¢â€šÂ¬â€never document contents.",
+          "For private document delivery, choose its service card. The secure flow only asks for pickup and drop-off areas."
         );
         setActiveNav("Overview");
         return;
@@ -1962,7 +1962,7 @@ function App() {
                 {cost.actual_total == null ? "Estimate" : "Final cost"}:
               </strong>{" "}
               {cost.actual_total == null
-                ? `${formatRupees(cost.estimated_min)}â€“${formatRupees(cost.estimated_max)}`
+                ? `${formatRupees(cost.estimated_min)}–${formatRupees(cost.estimated_max)}`
                 : formatRupees(cost.actual_total)}
             </span>
           );
@@ -2061,7 +2061,7 @@ function App() {
                   cursor: "pointer",
                 }}
               >
-                Browse services ÃƒÂ¢Ã¢â‚¬Â â€™
+                Browse services
               </button>
             </div>
           </div>
@@ -2113,7 +2113,7 @@ function App() {
               <div className="fixora-booking-heading">
                 <div>
                   <span className="marketplace-eyebrow">BOOK A FIX</span>
-                  <h1>Letâ€™s get it sorted.</h1>
+                  <h1>Let’s get it sorted.</h1>
                   <p>
                     Three short steps. Add details only if the assistant needs
                     them.
@@ -2319,7 +2319,7 @@ function App() {
                         disabled={photoDiagnosisLoading}
                         onClick={() => void diagnoseSelectedPhoto()}
                       >
-                        {photoDiagnosisLoading ? "Analyzing photoâ€¦" : photoDiagnosis ? "Analyze again" : "Analyze photo"}
+                        {photoDiagnosisLoading ? "Analyzing photo…" : photoDiagnosis ? "Analyze again" : "Analyze photo"}
                       </button>
                     )}
                   </div>
@@ -2328,7 +2328,7 @@ function App() {
                   {(bookingMethod === "photo" || bookingMethod === "both") && photoDiagnosis && (<>
 
                     <div className="photo-diagnosis-result" style={{ background: "linear-gradient(135deg, #f4efff 0%, #eef8ff 100%)", border: "1px solid #c9b8f4", borderLeft: "5px solid #8064d8", borderRadius: 16, padding: 18, boxShadow: "0 8px 24px rgba(87, 62, 145, 0.10)" }}>
-                      <span>AI photo check Â· {photoDiagnosis.confidence} confidence</span>
+                      <span>AI photo check · {photoDiagnosis.confidence} confidence</span>
                       <label style={{ display: "grid", gap: 7, margin: "12px 0", color: "#43345f", fontWeight: 650 }}>
                         Edit AI diagnosis (optional)
                         <textarea
@@ -2345,7 +2345,7 @@ function App() {
                       <strong>
                         Estimated service price: {formatRupees(photoDiagnosis.cost_estimate.estimated_min)}
                         {photoDiagnosis.cost_estimate.estimated_min !== photoDiagnosis.cost_estimate.estimated_max
-                          ? `â€“${formatRupees(photoDiagnosis.cost_estimate.estimated_max)}`
+                          ? `–${formatRupees(photoDiagnosis.cost_estimate.estimated_max)}`
                           : ""}
                       </strong>
                       {photoDiagnosis.safety_note && <small>{photoDiagnosis.safety_note}</small>}
@@ -2437,11 +2437,11 @@ function App() {
                     <h2>Preparing your service details</h2>
                     <p>
                       The assistant uses your chosen service and short
-                      description to identify whatâ€™s needed.
+                      description to identify what’s needed.
                     </p>
                   </div>
                   {assistantLoading && (
-                    <p className="assistant-status">Checking your requestâ€¦</p>
+                    <p className="assistant-status">Checking your request…</p>
                   )}
                   {assistantError && (
                     <p className="assistant-error" role="alert">
@@ -2483,7 +2483,7 @@ function App() {
                       <div>
                         <span>Typical estimate</span>
                         <strong>
-                          {formatRupees(bookingEstimate.estimated_min)}â€“
+                          {formatRupees(bookingEstimate.estimated_min)}–
                           {formatRupees(bookingEstimate.estimated_max)}
                         </strong>
                       </div>
@@ -2574,15 +2574,15 @@ function App() {
                             createdTask.costTracking?.estimated_min ??
                               bookingEstimate.estimated_min,
                           )}
-                          â€“
+                          –
                           {formatRupees(
                             createdTask.costTracking?.estimated_max ??
                               bookingEstimate.estimated_max,
                           )}{" "}
-                          Â· no payment collected
+                          · no payment collected
                         </p>
 
-                        {/* ÃƒÂ¢Â­Â PRICE LOCK CARD ÃƒÂ¢Ã¢â€šÂ¬â€ the standout moment */}
+
                         <BookingPriceLock taskId={createdTask.id} />
 
                         <button
@@ -2600,7 +2600,7 @@ function App() {
                         <span className="marketplace-eyebrow">FINAL STEP</span>
                         <h2>Where should the provider arrive?</h2>
                         <p>
-                          Weâ€™ll use this pickup point to check availability and
+                          We’ll use this pickup point to check availability and
                           travel distance.
                         </p>
                       </div>
@@ -2608,11 +2608,11 @@ function App() {
                       <div className="booking-cost-estimate">
                         <span>Estimated cost range</span>
                         <strong>
-                          {formatRupees(bookingEstimate.estimated_min)}â€“
+                          {formatRupees(bookingEstimate.estimated_min)}–
                           {formatRupees(bookingEstimate.estimated_max)}
                         </strong>
                         <small>
-                          Indicative only. Confirm the providerâ€™s agreed quote
+                          Indicative only. Confirm the provider’s agreed quote
                           before work begins; Fixora does not collect payment
                           here.
                         </small>
@@ -2620,7 +2620,7 @@ function App() {
 
                       <p className="booking-payment-note">
                         <ShieldCheck size={15} /> No payment is collected here.
-                        Confirm the providerâ€™s quote before work begins.
+                        Confirm the provider’s quote before work begins.
                       </p>
 
                       {pickupLocation && (
@@ -2631,7 +2631,7 @@ function App() {
                           onClick={() => void handleCreateTask()}
                         >
                           {taskCreating
-                            ? "Sending requestâ€¦"
+                            ? "Sending request…"
                             : "Confirm request"}
                         </button>
                       )}
@@ -2643,7 +2643,7 @@ function App() {
               {bookingStep === 4 && createdTask && (
                 <section className="fixora-booking-card provider-step-panel">
                   <div className="provider-step-heading">
-                    <span className="marketplace-eyebrow">STEP 4 Â· FIXORA MATCH</span>
+                    <span className="marketplace-eyebrow">STEP 4 · FIXORA MATCH</span>
                     <h2>Choose your provider</h2>
                     <p>Compare available verified professionals. Your selected provider gets the request and has 10 minutes to respond.</p>
                   </div>
@@ -2663,11 +2663,11 @@ function App() {
                               <h4>{booking.provider_name}</h4>
                               <p className="provider-rating-line">
                                 <span aria-label="Rating">{String.fromCharCode(9733)}</span> {booking.provider_rating == null ? "New provider" : `${booking.provider_rating.toFixed(1)} rating`}
-                                {" Â· "}
+                                {" · "}
                                 {booking.distance_km == null ? "Nearby" : `${booking.distance_km.toFixed(1)} km away`}
                               </p>
                               <p className="provider-choice-price">
-                                Estimated price Â· â‚¹{booking.cost_tracking.estimated_min}â€“â‚¹{booking.cost_tracking.estimated_max}
+                                Estimated price · ₹{booking.cost_tracking.estimated_min}–₹{booking.cost_tracking.estimated_max}
                               </p>
                             </div>
                             <button
@@ -2691,8 +2691,8 @@ function App() {
                     </div>
                   ) : (
                     <div className="provider-choice-pending" role="status">
-                      <strong>Finding available providersâ€¦</strong>
-                      <p>Weâ€™ll show verified providers here as soon as matching is ready.</p>
+                      <strong>Finding available providers…</strong>
+                      <p>We’ll show verified providers here as soon as matching is ready.</p>
                       <button type="button" className="secondary-button" onClick={() => void refreshTasks()} disabled={tasksLoading}>
                         {tasksLoading ? "Refreshing..." : "Refresh providers"}
                       </button>
@@ -2703,7 +2703,7 @@ function App() {
                   {providerSelectionError && <p className="assistant-error" role="alert">{providerSelectionError}</p>}
 
                   <div className="provider-step-footer">
-                    <span>Request created Â· No payment collected</span>
+                    <span>Request created · No payment collected</span>
                     <button type="button" className="text-link" onClick={() => setActiveNav("My Tasks")}>
                       Track request
                     </button>
@@ -2747,7 +2747,7 @@ function App() {
                       <span>Total Users</span>
                       <h2>{adminDashboard.users.total}</h2>
                       <p>
-                        {adminDashboard.users.customers} customers Â·{" "}
+                        {adminDashboard.users.customers} customers ·{" "}
                         {adminDashboard.users.providers} providers
                       </p>
                     </div>
@@ -2870,7 +2870,7 @@ function App() {
                               <td>
                                 {adminUser.preferred_language.toUpperCase()}
                               </td>
-                              <td>{adminUser.locality || "ÃƒÂ¢Ã¢â€šÂ¬â€"}</td>
+                              <td>{adminUser.locality || "Not provided"}</td>
                               <td>
                                 {new Date(
                                   adminUser.created_at,
@@ -2886,7 +2886,7 @@ function App() {
                   <div className="admin-users-pagination">
                     <span>
                       Showing {adminUsersTotal === 0 ? 0 : adminUsersOffset + 1}
-                      {"â€“"}
+                      {"–"}
                       {Math.min(
                         adminUsersOffset + adminUsers.length,
                         adminUsersTotal,
@@ -3218,7 +3218,7 @@ function App() {
                             <tr key={provider.provider_id}>
                               <td>{provider.name}</td>
                               <td>{provider.email}</td>
-                              <td>{provider.locality || "ÃƒÂ¢Ã¢â€šÂ¬â€"}</td>
+                              <td>{provider.locality || "Not provided"}</td>
                               <td>
                                 {provider.average_rating !== null
                                   ? `${provider.average_rating.toFixed(1)} (${provider.rating_count})`
@@ -3275,7 +3275,7 @@ function App() {
                                     </button>
                                   </div>
                                 ) : (
-                                  "ÃƒÂ¢Ã¢â€šÂ¬â€"
+                                  "No action available"
                                 )}
                               </td>
                             </tr>
@@ -3289,7 +3289,7 @@ function App() {
                     <span>
                       Showing{" "}
                       {adminProvidersTotal === 0 ? 0 : adminProvidersOffset + 1}
-                      {"â€“"}
+                      {"–"}
                       {Math.min(
                         adminProvidersOffset + adminProviders.length,
                         adminProvidersTotal,
@@ -3443,14 +3443,14 @@ function App() {
                               <td>
                                 {task.provider_assignments.length === 0 ? (
                                   <span className="admin-task-dispatch-empty">
-                                    {task.status === "pending" ? "Matching providersâ€¦" : "No provider yet"}
+                                    {task.status === "pending" ? "Matching providers…" : "No provider yet"}
                                   </span>
                                 ) : (
                                   <div className="admin-task-dispatch-list">
                                     {task.provider_assignments.map((assignment) => (
                                       <span key={assignment.booking_id}>
                                         <strong>{assignment.provider_name}</strong>
-                                        <small>{formatStatus(assignment.status)}{assignment.distance_km == null ? "" : ` Â· ${assignment.distance_km.toFixed(1)} km`}</small>
+                                        <small>{formatStatus(assignment.status)}{assignment.distance_km == null ? "" : ` · ${assignment.distance_km.toFixed(1)} km`}</small>
                                       </span>
                                     ))}
                                   </div>
@@ -3493,7 +3493,7 @@ function App() {
                                     </button>
                                   </div>
                                 ) : (
-                                  "ÃƒÂ¢Ã¢â€šÂ¬â€"
+                                  "No action available"
                                 )}
                               </td>
                             </tr>
@@ -3506,7 +3506,7 @@ function App() {
                   <div className="admin-tasks-pagination">
                     <span>
                       Showing {adminTasksTotal === 0 ? 0 : adminTasksOffset + 1}
-                      {"â€“"}
+                      {"–"}
                       {Math.min(
                         adminTasksOffset + adminTasks.length,
                         adminTasksTotal,
@@ -3584,12 +3584,12 @@ function App() {
 <section className="marketplace-hero">
                 <div className="marketplace-hero-main">
 <div className="marketplace-kicker">
-                    FIXORA Â· HAR KAAM, EK APP
+                    FIXORA · HAR KAAM, EK APP
                   </div>
                   <h2>Anything, Done For You.</h2>
                   <p>
                     Pick a service, or tell us what needs doing in a few words.
-                    Weâ€™ll help arrange the right next step.
+                    We’ll help arrange the right next step.
                   </p>
 
                   <div className="fixora-command-row" id="fixora-command">
@@ -3666,7 +3666,7 @@ function App() {
                               <span>
                                 <strong>{service.title}</strong>
                                 <small>
-                                  {service.categoryTitle} Â· {service.detail}
+                                  {service.categoryTitle} · {service.detail}
                                 </small>
                               </span>
                               <ArrowUpRight size={15} />
@@ -3674,7 +3674,7 @@ function App() {
                           ))
                         ) : (
                           <p>
-                            No matching service. Try ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œplumberÃƒÂ¢Ã¢â€šÂ¬Â or ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œdeliveryÃƒÂ¢Ã¢â€šÂ¬Â.
+                            No matching service. Try searching for "plumber".
                           </p>
                         )}
                       </div>
@@ -3820,7 +3820,7 @@ function App() {
                                       <span>
                                         {assistantResponse.extracted_details.category_name?.toLowerCase() ===
                                         "document delivery"
-                                          ? "Recipientâ€™s delivery area"
+                                          ? "Recipient’s delivery area"
                                           : "Drop-off area"}
                                       </span>
                                       <input
@@ -3916,12 +3916,12 @@ function App() {
               <span className="inline-provider-category">{booking.category_name}</span>
               <h5>{booking.provider_name}</h5>
               <p>
-                <span>Ã¢Ëœâ€¦</span> {booking.provider_rating?.toFixed(1) ?? "New"} rating
-                {" Â· "}
+                <span>★</span> {booking.provider_rating?.toFixed(1) ?? "New"} rating
+                {" · "}
                 {booking.distance_km == null ? "Nearby" : `${booking.distance_km.toFixed(1)} km away`}
               </p>
               <strong>
-                â‚¹{booking.cost_tracking.estimated_min}â€“â‚¹{booking.cost_tracking.estimated_max}
+                ₹{booking.cost_tracking.estimated_min}–₹{booking.cost_tracking.estimated_max}
               </strong>
             </div>
             <button
@@ -4037,7 +4037,7 @@ function App() {
                   </div>
                   <span className="quick-booking-note">
                     Flexible finish? We plan with a typical duration; providers
-                    mark the job done when itâ€™s done.
+                    mark the job done when it’s done.
                   </span>
                 </div>
 
@@ -4167,7 +4167,7 @@ function App() {
                           className="quick-booking-arrow"
                           aria-hidden="true"
                         >
-                          ÃƒÂ¢Ã¢â‚¬Â â€”
+                          →
                         </span>
                       </button>
                     ),
@@ -4297,7 +4297,7 @@ function App() {
                 <div>
                   <h3>Describe a job</h3>
                   <p>
-                    A short description is enough. Weâ€™ll work out the service,
+                    A short description is enough. We’ll work out the service,
                     schedule and next step.
                   </p>
                 </div>
@@ -4324,7 +4324,7 @@ function App() {
                       ? "Listening for your request"
                       : "Speak your request"
                   }
-                  title={voiceListening ? "Listeningâ€¦" : "Speak your request"}
+                  title={voiceListening ? "Listening…" : "Speak your request"}
                 >
                   <Mic size={15} />
                 </button>
@@ -4404,7 +4404,7 @@ function App() {
                                   <span>
                                     {assistantResponse.extracted_details.category_name?.toLowerCase() ===
                                     "document delivery"
-                                      ? "Recipientâ€™s delivery area"
+                                      ? "Recipient’s delivery area"
                                       : "Drop-off area"}
                                   </span>
                                   <input
@@ -4488,12 +4488,12 @@ function App() {
               <span className="inline-provider-category">{booking.category_name}</span>
               <h5>{booking.provider_name}</h5>
               <p>
-                <span>Ã¢Ëœâ€¦</span> {booking.provider_rating?.toFixed(1) ?? "New"} rating
-                {" Â· "}
+                <span>★</span> {booking.provider_rating?.toFixed(1) ?? "New"} rating
+                {" · "}
                 {booking.distance_km == null ? "Nearby" : `${booking.distance_km.toFixed(1)} km away`}
               </p>
               <strong>
-                â‚¹{booking.cost_tracking.estimated_min}â€“â‚¹{booking.cost_tracking.estimated_max}
+                ₹{booking.cost_tracking.estimated_min}–₹{booking.cost_tracking.estimated_max}
               </strong>
             </div>
             <button
@@ -4616,7 +4616,7 @@ function App() {
                   </div>
                   <Suspense
                     fallback={
-                      <p className="assistant-status">Loading your live mapâ€¦</p>
+                      <p className="assistant-status">Loading your live map…</p>
                     }
                   >
                     <div className="live-tracking-grid">
@@ -4632,9 +4632,9 @@ function App() {
                               status={formatStatus(booking.status)}
                               serviceName={booking.category_name}
                               etaMinutes={Math.max(1, Math.round((new Date(booking.scheduled_start).getTime() - Date.now()) / 60000))}
-                              lockedPrice={`â‚¹${booking.cost_tracking.estimated_min}â€“â‚¹${booking.cost_tracking.estimated_max}`}
+                              lockedPrice={`₹${booking.cost_tracking.estimated_min}–₹${booking.cost_tracking.estimated_max}`}
                               technicianName={booking.provider_name}
-                              technicianId={`Provider ID Â· ${booking.provider_id.slice(0, 8).toUpperCase()}`}
+                              technicianId={`Provider ID · ${booking.provider_id.slice(0, 8).toUpperCase()}`}
                               rating={booking.provider_rating ?? undefined}
                               audioCall={<AudioCall bookingId={booking.booking_id} remoteUserId={booking.provider_id} remoteName={booking.provider_name} />}
                               liveMap={<LiveTrackingCard booking={booking} />}
@@ -4706,7 +4706,7 @@ function App() {
                       <header className="task-details-modal__header">
                         <div>
                           <span className="task-details-modal__eyebrow">
-                            FIXORA Â· REQUEST
+                            FIXORA · REQUEST
                           </span>
                           <h2 id="task-details-title">Task details</h2>
                           <p>
@@ -4719,7 +4719,7 @@ function App() {
                           aria-label="Close task details"
                           onClick={() => setSelectedTask(null)}
                         >
-                          <span aria-hidden="true">ÃƒÆ’â€”</span>
+                          <span aria-hidden="true">×</span>
                         </button>
                       </header>
 
@@ -4886,7 +4886,7 @@ function App() {
                 <div>
                   <h3>Intelligent Matching & Scheduling</h3>
                   <p>
-                    F3 optimization engine Â· Live provider and task allocation
+                    F3 optimization engine · Live provider and task allocation
                   </p>
                 </div>
                 <GitBranch size={22} color="#557c68" />
@@ -4979,7 +4979,7 @@ function App() {
                   <div className="matching-run-meta">
                     <p>
                       Algorithm: <strong>{matchingRun.algorithm_name}</strong>
-                      {" Â· "}
+                      {" · "}
                       Bookings created:{" "}
                       <strong>{matchingRun.booking_count}</strong>
                     </p>
@@ -5030,7 +5030,7 @@ function App() {
                             </span>
                             <span>
                               Travel: {assignment.inbound_travel_minutes} min
-                              {" Â· "}
+                              {" · "}
                               Service: {assignment.service_minutes} min
                             </span>
                           </div>
@@ -5058,7 +5058,7 @@ function App() {
 
                       <p className="matching-data-source">
                         Data source: {matchingDetails.data_source}
-                        {" Â· "}
+                        {" · "}
                         Algorithm version: {matchingDetails.algorithm_version}
                       </p>
                     </div>
@@ -5127,20 +5127,20 @@ function App() {
                                     ? new Date(
                                         `${run.planning_date}T00:00:00`,
                                       ).toLocaleDateString()
-                                    : "ÃƒÂ¢Ã¢â€šÂ¬â€"}
+                                    : "—"}
                                 </td>
-                                <td>{run.total_tasks ?? "ÃƒÂ¢Ã¢â€šÂ¬â€"}</td>
-                                <td>{run.assigned_tasks ?? "ÃƒÂ¢Ã¢â€šÂ¬â€"}</td>
-                                <td>{run.unassigned_tasks ?? "ÃƒÂ¢Ã¢â€šÂ¬â€"}</td>
+                                <td>{run.total_tasks ?? "—"}</td>
+                                <td>{run.assigned_tasks ?? "—"}</td>
+                                <td>{run.unassigned_tasks ?? "—"}</td>
                                 <td>
                                   {run.assignment_rate != null
                                     ? `${(run.assignment_rate * 100).toFixed(1)}%`
-                                    : "ÃƒÂ¢Ã¢â€šÂ¬â€"}
+                                    : "—"}
                                 </td>
                                 <td>
                                   {run.metrics.total_travel_minutes != null
                                     ? `${run.metrics.total_travel_minutes} min`
-                                    : "ÃƒÂ¢Ã¢â€šÂ¬â€"}
+                                    : "—"}
                                 </td>
                                 <td>{run.runtime_ms} ms</td>
                                 <td>{run.data_source}</td>
@@ -5157,7 +5157,7 @@ function App() {
                         {adminMatchingRunsTotal === 0
                           ? 0
                           : adminMatchingRunsOffset + 1}
-                        {"â€“"}
+                        {"–"}
                         {Math.min(
                           adminMatchingRunsOffset + adminMatchingRuns.length,
                           adminMatchingRunsTotal,
@@ -5290,7 +5290,7 @@ function App() {
               fontSize: 10,
             }}
           >
-            Fixora Â· Intelligent assistance, simplified living.
+            Fixora · Intelligent assistance, simplified living.
           </div>
         </div>
       </main>
