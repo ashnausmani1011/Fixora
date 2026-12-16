@@ -257,7 +257,7 @@ export default function ProviderDashboard({
         stopLocationSharing(bookingId)
       }
 
-      await loadBookings()
+      await loadBookings(false)
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Unable to update booking.',
@@ -286,7 +286,7 @@ export default function ProviderDashboard({
         stopLocationSharing(bookingId)
       }
 
-      await loadBookings()
+      await loadBookings(false)
     } catch (err) {
       setError(
         err instanceof Error
