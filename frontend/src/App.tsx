@@ -1,4 +1,4 @@
-﻿import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   LayoutDashboard,
@@ -478,6 +478,7 @@ function getSampleAfterPhotoForService(serviceTitle: string): string | null {
   if (/(washing machine|refrigerator|fridge|microwave|appliance)/.test(name)) return "/images/after/appliance-repaired.jpg";
   if (/(clean)/.test(name)) return "/images/after/cleaning-restored.jpg";
   if (/(termite|pest|wood)/.test(name)) return "/images/after/termite-treated.jpg";
+  if (/(painter|painting|wall repair|damp wall)/.test(name)) return "/images/after/painter-restored.jpg";
   return null;
 }
 const serviceCount = serviceCategories.reduce(
